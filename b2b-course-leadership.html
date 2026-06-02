@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Leadership &amp; Change Management — The Learning Deck</title>
+<link rel="stylesheet" href="styles.css">
+<style>
+.enquiry-input { width:100%; padding:10px 12px; border:1.5px solid var(--border); border-radius:8px; font-size:.875rem; font-family:inherit; color:var(--text-dark); background:#fff; transition:border-color .2s; outline:none; }
+.enquiry-input:focus { border-color:var(--primary); }
+textarea.enquiry-input { resize:vertical; min-height:80px; }
+select.enquiry-input { appearance:none; background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%2364748B' stroke-width='1.5' fill='none'/%3E%3C/svg%3E"); background-repeat:no-repeat; background-position:right 12px center; padding-right:32px; }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="nav">
+  <div class="container nav-inner">
+    <a href="index.html" class="nav-logo"><span class="logo-icon">🎓</span><span class="logo-text">The Learning Deck</span></a>
+    <div class="nav-links">
+      <div class="nav-item" id="nav-our-courses">
+        <button class="nav-item-trigger">Our Courses <span class="nav-item-arrow">&#9662;</span></button>
+        <div class="nav-item-dropdown">
+          <div class="has-flyout">
+            <a href="b2b.html" class="nav-dropdown-link nav-dropdown-link--parent">
+              <span class="nav-dropdown-link-icon">&#127970;</span> Skills for Business <span class="flyout-arrow">&#9658;</span>
+            </a>
+            <div class="nav-flyout">
+              <span class="nav-flyout-header">7 Programs</span>
+              <a href="b2b-course-leadership.html" class="nav-dropdown-link"><span class="nav-dropdown-link-icon">&#128084;</span> Leadership &amp; Change Management</a>
+              <a href="b2b-course-agile.html" class="nav-dropdown-link"><span class="nav-dropdown-link-icon">&#9889;</span> Agile Transformation</a>
+              <a href="b2b-course-data.html" class="nav-dropdown-link"><span class="nav-dropdown-link-icon">&#128200;</span> Corporate Data Strategy &amp; BI</a>
+              <a href="b2b-course-digital.html" class="nav-dropdown-link"><span class="nav-dropdown-link-icon">&#128260;</span> Digital Transformation Strategy</a>
+              <a href="b2b-course-ai-business.html" class="nav-dropdown-link"><span class="nav-dropdown-link-icon">&#129504;</span> AI Integration in Business</a>
+              <a href="b2b.html" class="nav-dropdown-link"><span class="nav-dropdown-link-icon">&#128203;</span> Project Management for Teams</a>
+              <a href="b2b.html" class="nav-dropdown-link"><span class="nav-dropdown-link-icon">&#127760;</span> Corporate Communication &amp; Influence</a>
+            </div>
+          </div>
+          <div class="has-flyout">
+            <a href="b2c.html" class="nav-dropdown-link nav-dropdown-link--parent">
+              <span class="nav-dropdown-link-icon">&#127891;</span> Skills for Individuals <span class="flyout-arrow">&#9658;</span>
+            </a>
+            <div class="nav-flyout">
+              <span class="nav-flyout-header">8 Programs</span>
+              <a href="course-pmp.html" class="nav-dropdown-link"><span class="nav-dropdown-link-icon">&#128202;</span> PMP &mdash; Project Management Professional</a>
+              <a href="course-prince2.html" class="nav-dropdown-link"><span class="nav-dropdown-link-icon">&#128203;</span> PRINCE2 Foundation &amp; Practitioner</a>
+              <a href="course-ba.html" class="nav-dropdown-link"><span class="nav-dropdown-link-icon">&#128269;</span> Certified Business Analyst</a>
+              <a href="course-ai-prompting.html" class="nav-dropdown-link"><span class="nav-dropdown-link-icon">&#129302;</span> AI Prompting &amp; Automation</a>
+              <a href="course-smm.html" class="nav-dropdown-link"><span class="nav-dropdown-link-icon">&#128241;</span> Social Media Marketing</a>
+              <a href="b2c.html" class="nav-dropdown-link"><span class="nav-dropdown-link-icon">&#9889;</span> Scrum Master Certification</a>
+              <a href="b2c.html" class="nav-dropdown-link"><span class="nav-dropdown-link-icon">&#127919;</span> Change Management Professional</a>
+              <a href="b2c.html" class="nav-dropdown-link"><span class="nav-dropdown-link-icon">&#128200;</span> Digital Marketing Strategy</a>
+            </div>
+          </div>
+          <div class="nav-dropdown-divider"></div>
+          <a href="tailor-course.html" class="nav-dropdown-link"><span class="nav-dropdown-link-icon">&#9986;</span> Tailor a Course</a>
+        </div>
+      </div>
+      <a href="why-us.html" class="nav-link">Why Us?</a>
+      <div class="nav-item" id="nav-resources">
+        <button class="nav-item-trigger">Resources <span class="nav-item-arrow">&#9662;</span></button>
+        <div class="nav-item-dropdown">
+          <a href="#" class="nav-dropdown-link"><span class="nav-dropdown-link-icon">&#128214;</span> Customer Stories</a>
+          <a href="#" class="nav-dropdown-link"><span class="nav-dropdown-link-icon">&#128196;</span> Course Templates</a>
+          <a href="#" class="nav-dropdown-link"><span class="nav-dropdown-link-icon">&#10067;</span> Help Center</a>
+          <a href="#" class="nav-dropdown-link"><span class="nav-dropdown-link-icon">&#128218;</span> Knowledge Hub</a>
+          <div class="nav-dropdown-divider"></div>
+          <a href="faq.html" class="nav-dropdown-link"><span class="nav-dropdown-link-icon">&#128172;</span> FAQ</a>
+        </div>
+      </div>
+      <a href="pricing.html" class="nav-link">Pricing</a>
+    </div>
+    <div class="nav-actions">
+      <div class="lang-wrap">
+        <button class="btn-ghost" style="font-size:.88rem;padding:8px 14px">🌐 EN ▾</button>
+        <div class="lang-dropdown">
+          <button>🇬🇧 English</button>
+          <button>🇷🇺 Русский</button>
+          <button>🇲🇳 Монгол</button>
+        </div>
+      </div>
+      <a href="cart.html" class="nav-cart" title="Cart">🛒<span class="cart-count">0</span></a>
+      <a href="book-a-demo.html" class="btn-primary" style="font-size:.88rem;padding:8px 14px">Book a Demo</a>
+    </div>
+  </div>
+</nav>
+
+<div class="container">
+  <div class="course-layout">
+
+    <!-- MAIN CONTENT -->
+    <div class="course-main">
+
+      <!-- Breadcrumb -->
+      <div style="padding:20px 0 0;font-size:.83rem;color:var(--text-muted)">
+        <a href="index.html" style="color:var(--text-muted)">Home</a> ›
+        <a href="b2b.html" style="color:var(--text-muted)">For Business</a> ›
+        <span style="color:var(--text-dark)">Leadership &amp; Change Management</span>
+      </div>
+
+      <!-- Course Hero -->
+      <div class="course-hero" style="background:linear-gradient(135deg,#3730A3,#4F46E5);margin-top:20px">
+        <div class="course-hero-inner">
+          <span class="course-hero-badge">Corporate Leadership</span>
+          <h1 class="course-title">Leadership &amp; Change Management</h1>
+          <div class="course-stats-row">
+            <div class="cstat"><span class="cstat-icon">⏱</span> 2 Days</div>
+            <div class="cstat"><span class="cstat-icon">👥</span> Managers &amp; Executives</div>
+            <div class="cstat"><span class="cstat-icon">💻</span> Online &amp; Offline</div>
+            <div class="cstat"><span class="cstat-icon">📜</span> Certificate Included</div>
+            <div class="cstat"><span class="cstat-icon">💬</span> EN / RU / MN</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- What You'll Learn -->
+      <div class="course-intro">
+        <h2>About This Program</h2>
+        <p>Equip your managers and executives with the skills to lead with impact, navigate organizational change, and build high-performance cultures. This intensive 2-day program combines leadership science with practical frameworks — including Kotter's 8-Step Model and ADKAR — to give your team leaders concrete tools they can apply from day one. Delivered at your premises, our venues, or online via Zoom/Meet.</p>
+      </div>
+
+      <!-- Curriculum -->
+      <div class="curriculum">
+        <h2>Full Curriculum</h2>
+
+        <div class="curric-block">
+          <button class="curric-header">
+            <span class="curric-num">1</span>
+            <span class="curric-title">Leadership Fundamentals &amp; Situational Styles</span>
+            <span class="curric-arrow">▶</span>
+          </button>
+          <div class="curric-body">
+            <div class="curric-topic">What leadership really is — the difference between managing and leading</div>
+            <div class="curric-topic">Situational Leadership Model: diagnosing team development levels and adapting your style</div>
+            <div class="curric-topic">Transactional vs. transformational leadership — when each approach creates the most value</div>
+            <div class="curric-topic">Servant leadership principles for modern organizations — empowerment over control</div>
+            <div class="curric-topic">Self-assessment workshop: identifying your dominant style and blind spots</div>
+          </div>
+        </div>
+
+        <div class="curric-block">
+          <button class="curric-header">
+            <span class="curric-num">2</span>
+            <span class="curric-title">Leading with Emotional Intelligence</span>
+            <span class="curric-arrow">▶</span>
+          </button>
+          <div class="curric-body">
+            <div class="curric-topic">The five components of EQ: self-awareness, self-regulation, motivation, empathy, social skill</div>
+            <div class="curric-topic">Recognizing and managing emotional triggers under organizational pressure</div>
+            <div class="curric-topic">Reading the room: interpreting team dynamics and unspoken signals</div>
+            <div class="curric-topic">Building psychological safety — creating an environment where people speak up</div>
+            <div class="curric-topic">Practicum: EQ scenario role-plays and peer feedback</div>
+          </div>
+        </div>
+
+        <div class="curric-block">
+          <button class="curric-header">
+            <span class="curric-num">3</span>
+            <span class="curric-title">Leading Organizational Change — Kotter &amp; ADKAR</span>
+            <span class="curric-arrow">▶</span>
+          </button>
+          <div class="curric-body">
+            <div class="curric-topic">Why change initiatives fail: the most common organizational pitfalls and how to avoid them</div>
+            <div class="curric-topic">Kotter's 8-Step Model: building urgency, forming coalitions, and anchoring new ways of working</div>
+            <div class="curric-topic">ADKAR framework: driving individual transitions through Awareness, Desire, Knowledge, Ability, Reinforcement</div>
+            <div class="curric-topic">Identifying and mobilizing change champions within your organization</div>
+            <div class="curric-topic">Case study: applying Kotter and ADKAR to a real organizational transformation scenario</div>
+          </div>
+        </div>
+
+        <div class="curric-block">
+          <button class="curric-header">
+            <span class="curric-num">4</span>
+            <span class="curric-title">Advanced Motivation &amp; Driving Performance</span>
+            <span class="curric-arrow">▶</span>
+          </button>
+          <div class="curric-body">
+            <div class="curric-topic">Maslow, Herzberg, and Self-Determination Theory — understanding what truly motivates people</div>
+            <div class="curric-topic">Intrinsic vs. extrinsic motivation: designing roles and recognition systems that sustain engagement</div>
+            <div class="curric-topic">Setting goals that stretch — OKRs and SMART goals for team performance</div>
+            <div class="curric-topic">Delivering feedback that motivates: the SBI (Situation-Behavior-Impact) model</div>
+            <div class="curric-topic">Retaining top talent: identifying flight risks early and responding effectively</div>
+          </div>
+        </div>
+
+        <div class="curric-block">
+          <button class="curric-header">
+            <span class="curric-num">5</span>
+            <span class="curric-title">Conflict Navigation &amp; Difficult Conversations</span>
+            <span class="curric-arrow">▶</span>
+          </button>
+          <div class="curric-body">
+            <div class="curric-topic">The Thomas-Kilmann conflict model — five modes and when to use each</div>
+            <div class="curric-topic">Separating positions from interests: principled negotiation techniques</div>
+            <div class="curric-topic">Structuring difficult conversations: preparation, delivery, and follow-through</div>
+            <div class="curric-topic">Managing underperformance with dignity and clarity — PIPs done right</div>
+            <div class="curric-topic">Role-play workshop: navigating a simulated inter-team conflict scenario</div>
+          </div>
+        </div>
+
+        <div class="curric-block">
+          <button class="curric-header">
+            <span class="curric-num">6</span>
+            <span class="curric-title">Strategic Communication &amp; Executive Presence</span>
+            <span class="curric-arrow">▶</span>
+          </button>
+          <div class="curric-body">
+            <div class="curric-topic">What executive presence looks like — and how it is developed, not just performed</div>
+            <div class="curric-topic">Crafting compelling narratives: structuring messages for different audiences (board, team, peers)</div>
+            <div class="curric-topic">Active listening at the leadership level — questions that unlock insight</div>
+            <div class="curric-topic">Influencing without authority: building coalitions across functions</div>
+            <div class="curric-topic">Personal action plan: 30/60/90-day leadership development commitments</div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Trainer -->
+      <div class="trainer-card">
+        <h2>Your Trainer</h2>
+        <div class="trainer-inner">
+          <div class="trainer-avatar-placeholder" style="background:linear-gradient(135deg,#3730A3,#4F46E5)">DH</div>
+          <div class="trainer-info">
+            <div class="trainer-name">David Harrington</div>
+            <div class="trainer-title">Senior Corporate Leadership Trainer</div>
+            <p class="trainer-bio">David Harrington is an ex-McKinsey Partner with 20 years in leadership development across FTSE 100 and Fortune 500 organizations. He has designed and delivered leadership programs for over 4,000 managers and executives on four continents, working with clients in financial services, healthcare, FMCG, and technology. David's high-energy, evidence-based approach consistently earns outstanding participant ratings.</p>
+            <div class="trainer-creds">
+              <span class="cred-badge">Ex-McKinsey Partner</span>
+              <span class="cred-badge">ICF Coach</span>
+              <span class="cred-badge">MSc Organisational Psychology</span>
+              <span class="cred-badge">20+ Years</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Volume Discounts -->
+      <div style="background:var(--bg-light);border:1.5px solid var(--border);border-radius:var(--radius-lg);padding:28px;margin-bottom:32px">
+        <h2 style="font-size:1.1rem;font-weight:700;color:var(--text-dark);margin-bottom:16px">Volume Discounts for Teams</h2>
+        <table class="vol-table">
+          <thead><tr><th>Team Size</th><th>Discount</th><th>Includes</th></tr></thead>
+          <tbody>
+            <tr><td>1–5 participants</td><td><span class="vol-discount-pill vol-disc-std">Standard pricing</span></td><td>Standard booking and support</td></tr>
+            <tr><td>6–20 participants</td><td><span class="vol-discount-pill vol-disc-green">15% off</span></td><td>Priority scheduling, group invoicing</td></tr>
+            <tr><td>21–50 participants</td><td><span class="vol-discount-pill vol-disc-blue">25% off</span></td><td>Dedicated account manager, customized materials</td></tr>
+            <tr><td>50+ participants</td><td><span class="vol-discount-pill vol-disc-gold">Custom pricing</span></td><td>Fully tailored program, on-site delivery, branded certificates</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+    </div>
+
+    <!-- ENQUIRY SIDEBAR -->
+    <div class="course-sidebar">
+      <div class="booking-widget">
+        <div class="bw-header">
+          <div class="bw-price-main">$1,499</div>
+          <div class="bw-price-sub">per person · 2-day intensive</div>
+          <div class="bw-price-mnt">≈ ₮5,396,400 MNT · Volume discounts available</div>
+        </div>
+
+        <div class="bw-divider"></div>
+
+        <div style="font-size:.95rem;font-weight:700;color:var(--text-dark);margin-bottom:18px">Enquire for Your Team</div>
+
+        <form id="enquiry-form" onsubmit="submitEnquiry(event)">
+          <div class="bw-step">
+            <div class="bw-label">Your Name *</div>
+            <input type="text" class="enquiry-input" id="eq-name" placeholder="Jane Smith" required>
+          </div>
+          <div class="bw-step">
+            <div class="bw-label">Company *</div>
+            <input type="text" class="enquiry-input" id="eq-company" placeholder="Acme Corporation" required>
+          </div>
+          <div class="bw-step">
+            <div class="bw-label">Work Email *</div>
+            <input type="email" class="enquiry-input" id="eq-email" placeholder="jane@company.com" required>
+          </div>
+          <div class="bw-step">
+            <div class="bw-label">Phone Number</div>
+            <input type="tel" class="enquiry-input" id="eq-phone" placeholder="+1 555 000 0000">
+          </div>
+          <div class="bw-step">
+            <div class="bw-label">Team Size *</div>
+            <select class="enquiry-input" id="eq-size" required>
+              <option value="">Select team size…</option>
+              <option>1–5 people (standard pricing)</option>
+              <option>6–20 people (15% discount)</option>
+              <option>21–50 people (25% discount)</option>
+              <option>50+ people (custom pricing)</option>
+            </select>
+          </div>
+          <div class="bw-step">
+            <div class="bw-label">Preferred Delivery</div>
+            <select class="enquiry-input" id="eq-delivery">
+              <option value="">Select preference…</option>
+              <option>Online (Zoom / Google Meet)</option>
+              <option>Offline — at our premises</option>
+              <option>Offline — at your premises</option>
+              <option>Flexible / discuss with us</option>
+            </select>
+          </div>
+          <div class="bw-step">
+            <div class="bw-label">Message (optional)</div>
+            <textarea class="enquiry-input" id="eq-message" placeholder="Any specific requirements, dates, or questions…"></textarea>
+          </div>
+          <button type="submit" class="add-cart-btn" style="margin-top:4px">Send Enquiry →</button>
+        </form>
+
+        <div class="bw-divider"></div>
+        <div style="font-size:.78rem;color:var(--text-muted);text-align:center;line-height:1.6">
+          🤝 Dedicated account manager · 💰 Volume discounts · 📜 Certificate included · ⚡ Response within 24 hours
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer class="footer" style="margin-top:60px">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="index.html" class="nav-logo"><span class="logo-icon">🎓</span><span class="logo-text">The Learning Deck</span></a>
+        <p>Master in-demand professional skills. Online &amp; offline training. Globally recognized certificates.</p>
+        <div class="footer-langs">Available in: 🇬🇧 EN &nbsp;|&nbsp; 🇷🇺 RU &nbsp;|&nbsp; 🇲🇳 MN</div>
+      </div>
+      <div class="footer-links">
+        <h4>Business Courses</h4>
+        <ul>
+          <li><a href="b2b-course-leadership.html">Leadership &amp; Change</a></li>
+          <li><a href="b2b-course-agile.html">Agile Transformation</a></li>
+          <li><a href="b2b-course-data.html">Data Strategy &amp; BI</a></li>
+          <li><a href="b2b-course-digital.html">Digital Transformation</a></li>
+          <li><a href="b2b-course-ai-business.html">AI for Business</a></li>
+        </ul>
+      </div>
+      <div class="footer-links">
+        <h4>Learn</h4>
+        <ul>
+          <li><a href="b2c.html">For Individuals</a></li>
+          <li><a href="b2b.html">For Business</a></li>
+          <li><a href="cart.html">My Cart</a></li>
+          <li><a href="pricing.html">Pricing</a></li>
+        </ul>
+      </div>
+      <div class="footer-links">
+        <h4>Company</h4>
+        <ul>
+          <li><a href="#">About Us</a></li>
+          <li><a href="#">Contact</a></li>
+          <li><a href="#">Privacy Policy</a></li>
+          <li><a href="#">Terms of Service</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">© 2026 The Learning Deck. All rights reserved.</div>
+  </div>
+</footer>
+
+<script src="script.js"></script>
+<script>
+function submitEnquiry(e) {
+  e.preventDefault();
+  var name = document.getElementById('eq-name').value;
+  var company = document.getElementById('eq-company').value;
+  var size = document.getElementById('eq-size').value;
+  alert('Thank you, ' + name + '!\n\nWe\'ve received your enquiry for "Leadership & Change Management" on behalf of ' + company + ' (' + size + ').\n\nOur corporate training team will contact you within 24 hours with a customized proposal.\n\nEmail: corporate@thelearningdeck.com\nPhone: +44 20 1234 5678');
+  document.getElementById('enquiry-form').reset();
+}
+</script>
+</body>
+</html>

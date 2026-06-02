@@ -1,0 +1,625 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Learning Deck — Master In-Demand Skills</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="nav">
+  <div class="container nav-inner">
+    <a href="index.html" class="nav-logo">
+      <span class="logo-icon">🎓</span>
+      <span class="logo-text">The Learning Deck</span>
+    </a>
+    <div class="nav-links">
+      <div class="nav-item" id="nav-our-courses">
+        <button class="nav-item-trigger">Our Courses <span class="nav-item-arrow">&#9662;</span></button>
+        <div class="nav-item-dropdown">
+          <div class="has-flyout">
+            <a href="b2b.html" class="nav-dropdown-link nav-dropdown-link--parent">
+              <span class="nav-dropdown-link-icon">&#127970;</span> Skills for Business <span class="flyout-arrow">&#9658;</span>
+            </a>
+            <div class="nav-flyout">
+              <span class="nav-flyout-header">7 Programs</span>
+              <a href="b2b-course-leadership.html" class="nav-dropdown-link"><span class="nav-dropdown-link-icon">&#128084;</span> Leadership &amp; Change Management</a>
+              <a href="b2b-course-agile.html" class="nav-dropdown-link"><span class="nav-dropdown-link-icon">&#9889;</span> Agile Transformation</a>
+              <a href="b2b-course-data.html" class="nav-dropdown-link"><span class="nav-dropdown-link-icon">&#128200;</span> Corporate Data Strategy &amp; BI</a>
+              <a href="b2b-course-digital.html" class="nav-dropdown-link"><span class="nav-dropdown-link-icon">&#128260;</span> Digital Transformation Strategy</a>
+              <a href="b2b-course-ai-business.html" class="nav-dropdown-link"><span class="nav-dropdown-link-icon">&#129504;</span> AI Integration in Business</a>
+              <a href="b2b.html" class="nav-dropdown-link"><span class="nav-dropdown-link-icon">&#128203;</span> Project Management for Teams</a>
+              <a href="b2b.html" class="nav-dropdown-link"><span class="nav-dropdown-link-icon">&#127760;</span> Corporate Communication &amp; Influence</a>
+            </div>
+          </div>
+          <div class="has-flyout">
+            <a href="b2c.html" class="nav-dropdown-link nav-dropdown-link--parent">
+              <span class="nav-dropdown-link-icon">&#127891;</span> Skills for Individuals <span class="flyout-arrow">&#9658;</span>
+            </a>
+            <div class="nav-flyout">
+              <span class="nav-flyout-header">8 Programs</span>
+              <a href="course-pmp.html" class="nav-dropdown-link"><span class="nav-dropdown-link-icon">&#128202;</span> PMP &mdash; Project Management Professional</a>
+              <a href="course-prince2.html" class="nav-dropdown-link"><span class="nav-dropdown-link-icon">&#128203;</span> PRINCE2 Foundation &amp; Practitioner</a>
+              <a href="course-ba.html" class="nav-dropdown-link"><span class="nav-dropdown-link-icon">&#128269;</span> Certified Business Analyst</a>
+              <a href="course-ai-prompting.html" class="nav-dropdown-link"><span class="nav-dropdown-link-icon">&#129302;</span> AI Prompting &amp; Automation</a>
+              <a href="course-smm.html" class="nav-dropdown-link"><span class="nav-dropdown-link-icon">&#128241;</span> Social Media Marketing</a>
+              <a href="b2c.html" class="nav-dropdown-link"><span class="nav-dropdown-link-icon">&#9889;</span> Scrum Master Certification</a>
+              <a href="b2c.html" class="nav-dropdown-link"><span class="nav-dropdown-link-icon">&#127919;</span> Change Management Professional</a>
+              <a href="b2c.html" class="nav-dropdown-link"><span class="nav-dropdown-link-icon">&#128200;</span> Digital Marketing Strategy</a>
+            </div>
+          </div>
+          <div class="nav-dropdown-divider"></div>
+          <a href="tailor-course.html" class="nav-dropdown-link"><span class="nav-dropdown-link-icon">&#9986;</span> Tailor a Course</a>
+        </div>
+      </div>
+      <a href="why-us.html" class="nav-link">Why Us?</a>
+      <div class="nav-item" id="nav-resources">
+        <button class="nav-item-trigger">Resources <span class="nav-item-arrow">&#9662;</span></button>
+        <div class="nav-item-dropdown">
+          <a href="#" class="nav-dropdown-link"><span class="nav-dropdown-link-icon">&#128214;</span> Customer Stories</a>
+          <a href="#" class="nav-dropdown-link"><span class="nav-dropdown-link-icon">&#128196;</span> Course Templates</a>
+          <a href="#" class="nav-dropdown-link"><span class="nav-dropdown-link-icon">&#10067;</span> Help Center</a>
+          <a href="#" class="nav-dropdown-link"><span class="nav-dropdown-link-icon">&#128218;</span> Knowledge Hub</a>
+          <div class="nav-dropdown-divider"></div>
+          <a href="faq.html" class="nav-dropdown-link"><span class="nav-dropdown-link-icon">&#128172;</span> FAQ</a>
+        </div>
+      </div>
+      <a href="pricing.html" class="nav-link">Pricing</a>
+    </div>
+    <div class="nav-actions">
+      <div class="lang-wrap">
+        <button class="btn-ghost" style="font-size:.88rem;padding:8px 14px">🌐 EN ▾</button>
+        <div class="lang-dropdown">
+          <button>🇬🇧 English</button>
+          <button>🇷🇺 Русский</button>
+          <button>🇲🇳 Монгол</button>
+        </div>
+      </div>
+      <a href="cart.html" class="nav-cart" title="Cart">
+        🛒
+        <span class="cart-count">0</span>
+      </a>
+      <a href="book-a-demo.html" class="btn-primary" style="font-size:.88rem;padding:8px 14px">Book a Demo</a>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="container hero-content">
+    <div class="hero-badge anim anim-1">🏆 5,000+ professionals trained worldwide</div>
+    <h1 class="hero-title anim anim-2">Master<br><span class="gradient-text">In-Demand Skills</span></h1>
+    <p class="hero-subtitle anim anim-2">Professional certification courses. Online &amp; offline. Worldwide.</p>
+    <p class="hero-desc anim anim-3">Globally recognized certifications in Project Management, Business Analysis, AI, and Digital Marketing — delivered online via Zoom or in-person across 6 global cities.</p>
+    <div class="hero-ctas anim anim-3">
+      <a href="#courses" class="btn-primary btn-lg">Browse Courses ↓</a>
+      <a href="b2b.html" class="btn-ghost btn-lg">For Business →</a>
+    </div>
+    <div class="hero-stats anim anim-4">
+      <div class="hstat">
+        <span class="hstat-num">5,000+</span>
+        <span class="hstat-lbl">Learners</span>
+      </div>
+      <div class="hstat-div"></div>
+      <div class="hstat">
+        <span class="hstat-num">92%</span>
+        <span class="hstat-lbl">Completion</span>
+      </div>
+      <div class="hstat-div"></div>
+      <div class="hstat">
+        <span class="hstat-num">4.8★</span>
+        <span class="hstat-lbl">Rating</span>
+      </div>
+      <div class="hstat-div"></div>
+      <div class="hstat">
+        <span class="hstat-num">500+</span>
+        <span class="hstat-lbl">Companies</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- COURSES SECTION -->
+<section class="courses-section" id="courses">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-tag">Our Programs</span>
+      <h2>Explore Our Programs</h2>
+      <p>Intensive, hands-on training led by industry veterans. Book your spot today.</p>
+    </div>
+    <div class="courses-tabs-wrap">
+      <div class="courses-tabs">
+        <button class="courses-tab-btn active" data-tab="individuals">Skills for Individuals</button>
+        <button class="courses-tab-btn" data-tab="business">Skills for Business</button>
+      </div>
+    </div>
+
+    <!-- INDIVIDUALS TAB -->
+    <div class="courses-tab-panel active" id="tab-individuals">
+      <div class="course-cards">
+
+        <!-- PMP -->
+        <div class="course-card anim anim-1">
+          <div class="course-card-accent" style="background:#3B82F6"></div>
+          <div class="course-card-body">
+            <div class="course-card-icon">📊</div>
+            <span class="course-card-tag" style="background:rgba(59,130,246,.1);color:#3B82F6">Project Management</span>
+            <h3>PMP — Project Management Professional</h3>
+            <div class="course-card-meta">
+              <span>⏱ 5 Days</span>
+              <span>🏆 PMI Certified</span>
+            </div>
+            <div class="course-card-mode">
+              <span class="mode-badge online">Online</span>
+              <span class="mode-badge offline">Offline</span>
+            </div>
+            <div class="course-card-price">
+              <div>
+                <div class="price-from">From</div>
+                <div class="price-val">$1,299</div>
+                <div class="price-mnt">≈ ₮4,676,400</div>
+              </div>
+            </div>
+          </div>
+          <a href="course-pmp.html" class="course-card-link">View &amp; Book →</a>
+        </div>
+
+        <!-- PRINCE2 -->
+        <div class="course-card anim anim-2">
+          <div class="course-card-accent" style="background:#8B5CF6"></div>
+          <div class="course-card-body">
+            <div class="course-card-icon">📋</div>
+            <span class="course-card-tag" style="background:rgba(139,92,246,.1);color:#8B5CF6">Project Management</span>
+            <h3>Prince2 — Foundation &amp; Practitioner</h3>
+            <div class="course-card-meta">
+              <span>⏱ 5 Days</span>
+              <span>🏆 AXELOS Cert</span>
+            </div>
+            <div class="course-card-mode">
+              <span class="mode-badge online">Online</span>
+              <span class="mode-badge offline">Offline</span>
+            </div>
+            <div class="course-card-price">
+              <div>
+                <div class="price-from">From</div>
+                <div class="price-val">$999</div>
+                <div class="price-mnt">≈ ₮3,596,400</div>
+              </div>
+            </div>
+          </div>
+          <a href="course-prince2.html" class="course-card-link">View &amp; Book →</a>
+        </div>
+
+        <!-- BUSINESS ANALYSIS -->
+        <div class="course-card anim anim-3">
+          <div class="course-card-accent" style="background:#14B8A6"></div>
+          <div class="course-card-body">
+            <div class="course-card-icon">🔍</div>
+            <span class="course-card-tag" style="background:rgba(20,184,166,.1);color:#14B8A6">Business Analysis</span>
+            <h3>Certified Business Analyst</h3>
+            <div class="course-card-meta">
+              <span>⏱ 5 Days</span>
+              <span>🏆 IIBA Aligned</span>
+            </div>
+            <div class="course-card-mode">
+              <span class="mode-badge online">Online</span>
+              <span class="mode-badge offline">Offline</span>
+            </div>
+            <div class="course-card-price">
+              <div>
+                <div class="price-from">From</div>
+                <div class="price-val">$1,099</div>
+                <div class="price-mnt">≈ ₮3,956,400</div>
+              </div>
+            </div>
+          </div>
+          <a href="course-ba.html" class="course-card-link">View &amp; Book →</a>
+        </div>
+
+        <!-- AI PROMPTING -->
+        <div class="course-card anim anim-4">
+          <div class="course-card-accent" style="background:#F97316"></div>
+          <div class="course-card-body">
+            <div class="course-card-icon">🤖</div>
+            <span class="course-card-tag" style="background:rgba(249,115,22,.1);color:#F97316">AI &amp; Automation</span>
+            <h3>AI Prompting &amp; Automation</h3>
+            <div class="course-card-meta">
+              <span>⏱ 3 Days</span>
+              <span>🤖 Hands-On</span>
+            </div>
+            <div class="course-card-mode">
+              <span class="mode-badge online">Online</span>
+              <span class="mode-badge offline">Offline</span>
+            </div>
+            <div class="course-card-price">
+              <div>
+                <div class="price-from">From</div>
+                <div class="price-val">$799</div>
+                <div class="price-mnt">≈ ₮2,876,400</div>
+              </div>
+            </div>
+          </div>
+          <a href="course-ai-prompting.html" class="course-card-link">View &amp; Book →</a>
+        </div>
+
+        <!-- SOCIAL MEDIA MARKETING -->
+        <div class="course-card anim anim-5">
+          <div class="course-card-accent" style="background:#EC4899"></div>
+          <div class="course-card-body">
+            <div class="course-card-icon">📱</div>
+            <span class="course-card-tag" style="background:rgba(236,72,153,.1);color:#EC4899">Digital Marketing</span>
+            <h3>Social Media Marketing</h3>
+            <div class="course-card-meta">
+              <span>⏱ 3 Days</span>
+              <span>📊 Meta Certified</span>
+            </div>
+            <div class="course-card-mode">
+              <span class="mode-badge online">Online</span>
+              <span class="mode-badge offline">Offline</span>
+            </div>
+            <div class="course-card-price">
+              <div>
+                <div class="price-from">From</div>
+                <div class="price-val">$699</div>
+                <div class="price-mnt">≈ ₮2,516,400</div>
+              </div>
+            </div>
+          </div>
+          <a href="course-smm.html" class="course-card-link">View &amp; Book →</a>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- BUSINESS TAB -->
+    <div class="courses-tab-panel" id="tab-business">
+      <div class="course-cards">
+
+        <div class="course-card b2b-card anim anim-1">
+          <div class="course-card-accent" style="background:#4F46E5"></div>
+          <div class="course-card-body">
+            <div class="course-card-icon">👔</div>
+            <span class="course-card-tag" style="background:rgba(79,70,229,.1);color:#4F46E5">Corporate</span>
+            <h3>Leadership &amp; Change Management</h3>
+            <div class="course-card-meta">
+              <span>⏱ 2 Days</span>
+              <span>👥 Team Training</span>
+            </div>
+            <div class="course-card-mode">
+              <span class="mode-badge online">Online</span>
+              <span class="mode-badge offline">Offline</span>
+            </div>
+            <div class="course-card-price">
+              <div>
+                <div class="price-from">From</div>
+                <div class="price-val">$1,499</div>
+                <div class="price-mnt">per person</div>
+              </div>
+            </div>
+          </div>
+          <a href="b2b.html" class="course-card-link">Enquire for Team →</a>
+        </div>
+
+        <div class="course-card b2b-card anim anim-2">
+          <div class="course-card-accent" style="background:#3B82F6"></div>
+          <div class="course-card-body">
+            <div class="course-card-icon">⚡</div>
+            <span class="course-card-tag" style="background:rgba(59,130,246,.1);color:#3B82F6">Agile</span>
+            <h3>Agile Transformation for Organizations</h3>
+            <div class="course-card-meta">
+              <span>⏱ 3 Days</span>
+              <span>👥 Team Training</span>
+            </div>
+            <div class="course-card-mode">
+              <span class="mode-badge online">Online</span>
+              <span class="mode-badge offline">Offline</span>
+            </div>
+            <div class="course-card-price">
+              <div>
+                <div class="price-from">From</div>
+                <div class="price-val">$999</div>
+                <div class="price-mnt">per person</div>
+              </div>
+            </div>
+          </div>
+          <a href="b2b.html" class="course-card-link">Enquire for Team →</a>
+        </div>
+
+        <div class="course-card b2b-card anim anim-3">
+          <div class="course-card-accent" style="background:#14B8A6"></div>
+          <div class="course-card-body">
+            <div class="course-card-icon">📈</div>
+            <span class="course-card-tag" style="background:rgba(20,184,166,.1);color:#14B8A6">Data &amp; BI</span>
+            <h3>Corporate Data Strategy &amp; BI</h3>
+            <div class="course-card-meta">
+              <span>⏱ 2 Days</span>
+              <span>👥 Team Training</span>
+            </div>
+            <div class="course-card-mode">
+              <span class="mode-badge online">Online</span>
+              <span class="mode-badge offline">Offline</span>
+            </div>
+            <div class="course-card-price">
+              <div>
+                <div class="price-from">From</div>
+                <div class="price-val">$1,299</div>
+                <div class="price-mnt">per person</div>
+              </div>
+            </div>
+          </div>
+          <a href="b2b.html" class="course-card-link">Enquire for Team →</a>
+        </div>
+
+        <div class="course-card b2b-card anim anim-4">
+          <div class="course-card-accent" style="background:#F97316"></div>
+          <div class="course-card-body">
+            <div class="course-card-icon">🔄</div>
+            <span class="course-card-tag" style="background:rgba(249,115,22,.1);color:#F97316">Digital</span>
+            <h3>Digital Transformation Strategy</h3>
+            <div class="course-card-meta">
+              <span>⏱ 2 Days</span>
+              <span>👥 Team Training</span>
+            </div>
+            <div class="course-card-mode">
+              <span class="mode-badge online">Online</span>
+              <span class="mode-badge offline">Offline</span>
+            </div>
+            <div class="course-card-price">
+              <div>
+                <div class="price-from">From</div>
+                <div class="price-val">$1,199</div>
+                <div class="price-mnt">per person</div>
+              </div>
+            </div>
+          </div>
+          <a href="b2b.html" class="course-card-link">Enquire for Team →</a>
+        </div>
+
+        <div class="course-card b2b-card anim anim-5">
+          <div class="course-card-accent" style="background:#8B5CF6"></div>
+          <div class="course-card-body">
+            <div class="course-card-icon">🧠</div>
+            <span class="course-card-tag" style="background:rgba(139,92,246,.1);color:#8B5CF6">AI</span>
+            <h3>AI Integration in Business</h3>
+            <div class="course-card-meta">
+              <span>⏱ 2 Days</span>
+              <span>👥 Team Training</span>
+            </div>
+            <div class="course-card-mode">
+              <span class="mode-badge online">Online</span>
+              <span class="mode-badge offline">Offline</span>
+            </div>
+            <div class="course-card-price">
+              <div>
+                <div class="price-from">From</div>
+                <div class="price-val">$1,099</div>
+                <div class="price-mnt">per person</div>
+              </div>
+            </div>
+          </div>
+          <a href="b2b.html" class="course-card-link">Enquire for Team →</a>
+        </div>
+
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- WHY CHOOSE US -->
+<section class="section why-us">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-tag">Why Us</span>
+      <h2>Why Professionals Choose The Learning Deck</h2>
+      <p>Everything you need to upskill, certify, and advance — in one place.</p>
+    </div>
+    <div class="why-grid">
+      <div class="why-item anim anim-1">
+        <div class="why-icon">🎓</div>
+        <div class="why-title">Expert Instructors</div>
+        <div class="why-desc">Industry veterans with 10–20 years of hands-on experience and globally recognized credentials from PMI, AXELOS, IIBA, and beyond.</div>
+      </div>
+      <div class="why-item anim anim-2">
+        <div class="why-icon">📜</div>
+        <div class="why-title">Recognized Certificates</div>
+        <div class="why-desc">Certificates accepted by employers worldwide. Add directly to your LinkedIn profile and stand out in the job market immediately.</div>
+      </div>
+      <div class="why-item anim anim-3">
+        <div class="why-icon">🌐</div>
+        <div class="why-title">Learn in Your Language</div>
+        <div class="why-desc">All courses delivered in English, Russian, and Mongolian. Full materials, instruction, and support in your native language.</div>
+      </div>
+      <div class="why-item anim anim-1">
+        <div class="why-icon">🏙️</div>
+        <div class="why-title">6 Global Cities</div>
+        <div class="why-desc">Offline sessions in London, Dubai, Singapore, Bangkok, Ulan Bator, and Moscow. Professional venues in prime business locations.</div>
+      </div>
+      <div class="why-item anim anim-2">
+        <div class="why-icon">💻</div>
+        <div class="why-title">Live Virtual Sessions</div>
+        <div class="why-desc">Online sessions via Zoom or Google Meet. Fully interactive, live instruction with your cohort. Link sent to your email after booking.</div>
+      </div>
+      <div class="why-item anim anim-3">
+        <div class="why-icon">🛡️</div>
+        <div class="why-title">Satisfaction Guaranteed</div>
+        <div class="why-desc">Not happy with your experience? We'll make it right. Full support from our team before, during, and after your course.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- METRICS BAND -->
+<section class="metrics-band">
+  <div class="container">
+    <div class="metrics-inner">
+      <div class="metric-item anim anim-1">
+        <span class="metric-num">5,000+</span>
+        <span class="metric-lbl">Professionals Trained</span>
+      </div>
+      <div class="metric-div"></div>
+      <div class="metric-item anim anim-2">
+        <span class="metric-num">92%</span>
+        <span class="metric-lbl">Completion Rate</span>
+      </div>
+      <div class="metric-div"></div>
+      <div class="metric-item anim anim-3">
+        <span class="metric-num">4.8★</span>
+        <span class="metric-lbl">Average Rating</span>
+      </div>
+      <div class="metric-div"></div>
+      <div class="metric-item anim anim-4">
+        <span class="metric-num">6</span>
+        <span class="metric-lbl">Global Cities</span>
+      </div>
+      <div class="metric-div"></div>
+      <div class="metric-item anim anim-5">
+        <span class="metric-num">10+</span>
+        <span class="metric-lbl">Years of Excellence</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="section testimonials-section">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-tag">Reviews</span>
+      <h2>What Our Graduates Say</h2>
+      <p>Real results from real professionals across the globe.</p>
+    </div>
+    <div class="testimonials-grid">
+
+      <div class="testimonial-card anim anim-1">
+        <div class="t-stars">★★★★★</div>
+        <p class="t-quote">"The PMP course completely transformed my career. The instructor's real-world examples made complex concepts click instantly. Got promoted within 3 months of completing the program."</p>
+        <div class="t-author">
+          <div class="t-avatar" style="background:var(--pmp)">SM</div>
+          <div>
+            <div class="t-name">Sarah M.</div>
+            <div class="t-role">Project Lead, London · PMP Graduate</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="testimonial-card anim anim-2">
+        <div class="t-stars">★★★★★</div>
+        <p class="t-quote">"Our entire team went through the Agile training. The sessions were incredibly practical. Productivity is up 40% and we delivered our last project 2 weeks early. Exceptional ROI."</p>
+        <div class="t-author">
+          <div class="t-avatar" style="background:#4F46E5">JT</div>
+          <div>
+            <div class="t-name">John T.</div>
+            <div class="t-role">Operations Director, Dubai</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="testimonial-card anim anim-3">
+        <div class="t-stars">★★★★★</div>
+        <p class="t-quote">"Наконец нашла курс на русском языке! Сертификат по AI Prompting помог мне получить новую должность — повышение зарплаты на 35%. Рекомендую всем профессионалам!"</p>
+        <div class="t-author">
+          <div class="t-avatar" style="background:var(--ai)">KV</div>
+          <div>
+            <div class="t-name">Katerina V.</div>
+            <div class="t-role">Digital Manager, Moscow · AI Prompting Graduate</div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="section faq-section">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-tag">FAQ</span>
+      <h2>Frequently Asked Questions</h2>
+      <p>Everything you need to know before booking your session.</p>
+    </div>
+    <div class="faq-grid">
+
+      <div class="faq-item">
+        <button class="faq-q">How does the ticket booking system work? <span class="faq-icon">+</span></button>
+        <div class="faq-a">Select your course, choose Online or Offline mode, pick a session date, select the number of tickets, and add to cart. After checkout, you'll receive your Zoom/Meet link (online) or venue address (offline) via email within 24 hours.</div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-q">What's the difference between Online and Offline? <span class="faq-icon">+</span></button>
+        <div class="faq-a">Online sessions are live virtual classes via Zoom or Google Meet — you join from anywhere. Offline sessions are in-person at professional venues in London, Dubai, Singapore, Bangkok, Ulan Bator, or Moscow. Both are live, instructor-led, and fully interactive.</div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-q">Do I get a certificate after completing the course? <span class="faq-icon">+</span></button>
+        <div class="faq-a">Yes. Every course includes a globally recognized certificate upon completion. For PMP and Prince2, you also receive preparation and support for the official external exam. All certificates can be added directly to your LinkedIn profile.</div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-q">What languages are the courses delivered in? <span class="faq-icon">+</span></button>
+        <div class="faq-a">All courses are available in English, Russian, and Mongolian. You select your preferred language at the time of booking. Full course materials, instruction, and support are provided in your chosen language.</div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-q">Can I book multiple courses or sessions? <span class="faq-icon">+</span></button>
+        <div class="faq-a">Absolutely. Add multiple sessions or courses to your cart and check out together. Each booking is independent — you'll receive separate confirmation emails and session details for each.</div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-q">What is your cancellation and refund policy? <span class="faq-icon">+</span></button>
+        <div class="faq-a">We offer full refunds for cancellations made at least 7 days before the session start date. For cancellations within 7 days, you can transfer your ticket to a future session at no extra cost. Contact our support team for assistance.</div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="index.html" class="nav-logo"><span class="logo-icon">🎓</span><span class="logo-text">The Learning Deck</span></a>
+        <p>Master in-demand professional skills. Online &amp; offline training. Globally recognized certificates.</p>
+        <div class="footer-langs">Available in: 🇬🇧 EN &nbsp;|&nbsp; 🇷🇺 RU &nbsp;|&nbsp; 🇲🇳 MN</div>
+      </div>
+      <div class="footer-links">
+        <h4>Courses</h4>
+        <ul>
+          <li><a href="course-pmp.html">PMP Certification</a></li>
+          <li><a href="course-prince2.html">Prince2</a></li>
+          <li><a href="course-ba.html">Business Analysis</a></li>
+          <li><a href="course-ai-prompting.html">AI Prompting</a></li>
+          <li><a href="course-smm.html">Social Media Marketing</a></li>
+        </ul>
+      </div>
+      <div class="footer-links">
+        <h4>Learn</h4>
+        <ul>
+          <li><a href="b2c.html">For Individuals</a></li>
+          <li><a href="b2b.html">For Business</a></li>
+          <li><a href="cart.html">My Cart</a></li>
+          <li><a href="pricing.html">Pricing</a></li>
+        </ul>
+      </div>
+      <div class="footer-links">
+        <h4>Company</h4>
+        <ul>
+          <li><a href="#">About Us</a></li>
+          <li><a href="#">Contact</a></li>
+          <li><a href="#">Privacy Policy</a></li>
+          <li><a href="#">Terms of Service</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">© 2026 The Learning Deck. All rights reserved.</div>
+  </div>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>

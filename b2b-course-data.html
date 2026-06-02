@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Corporate Data Strategy &amp; Business Intelligence — The Learning Deck</title>
+<link rel="stylesheet" href="styles.css">
+<style>
+.enquiry-input { width:100%; padding:10px 12px; border:1.5px solid var(--border); border-radius:8px; font-size:.875rem; font-family:inherit; color:var(--text-dark); background:#fff; transition:border-color .2s; outline:none; }
+.enquiry-input:focus { border-color:var(--primary); }
+textarea.enquiry-input { resize:vertical; min-height:80px; }
+select.enquiry-input { appearance:none; background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%2364748B' stroke-width='1.5' fill='none'/%3E%3C/svg%3E"); background-repeat:no-repeat; background-position:right 12px center; padding-right:32px; }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="nav">
+  <div class="container nav-inner">
+    <a href="index.html" class="nav-logo"><span class="logo-icon">🎓</span><span class="logo-text">The Learning Deck</span></a>
+    <div class="nav-links">
+      <div class="nav-item" id="nav-our-courses">
+        <button class="nav-item-trigger">Our Courses <span class="nav-item-arrow">&#9662;</span></button>
+        <div class="nav-item-dropdown">
+          <div class="has-flyout">
+            <a href="b2b.html" class="nav-dropdown-link nav-dropdown-link--parent">
+              <span class="nav-dropdown-link-icon">&#127970;</span> Skills for Business <span class="flyout-arrow">&#9658;</span>
+            </a>
+            <div class="nav-flyout">
+              <span class="nav-flyout-header">7 Programs</span>
+              <a href="b2b-course-leadership.html" class="nav-dropdown-link"><span class="nav-dropdown-link-icon">&#128084;</span> Leadership &amp; Change Management</a>
+              <a href="b2b-course-agile.html" class="nav-dropdown-link"><span class="nav-dropdown-link-icon">&#9889;</span> Agile Transformation</a>
+              <a href="b2b-course-data.html" class="nav-dropdown-link"><span class="nav-dropdown-link-icon">&#128200;</span> Corporate Data Strategy &amp; BI</a>
+              <a href="b2b-course-digital.html" class="nav-dropdown-link"><span class="nav-dropdown-link-icon">&#128260;</span> Digital Transformation Strategy</a>
+              <a href="b2b-course-ai-business.html" class="nav-dropdown-link"><span class="nav-dropdown-link-icon">&#129504;</span> AI Integration in Business</a>
+              <a href="b2b.html" class="nav-dropdown-link"><span class="nav-dropdown-link-icon">&#128203;</span> Project Management for Teams</a>
+              <a href="b2b.html" class="nav-dropdown-link"><span class="nav-dropdown-link-icon">&#127760;</span> Corporate Communication &amp; Influence</a>
+            </div>
+          </div>
+          <div class="has-flyout">
+            <a href="b2c.html" class="nav-dropdown-link nav-dropdown-link--parent">
+              <span class="nav-dropdown-link-icon">&#127891;</span> Skills for Individuals <span class="flyout-arrow">&#9658;</span>
+            </a>
+            <div class="nav-flyout">
+              <span class="nav-flyout-header">8 Programs</span>
+              <a href="course-pmp.html" class="nav-dropdown-link"><span class="nav-dropdown-link-icon">&#128202;</span> PMP &mdash; Project Management Professional</a>
+              <a href="course-prince2.html" class="nav-dropdown-link"><span class="nav-dropdown-link-icon">&#128203;</span> PRINCE2 Foundation &amp; Practitioner</a>
+              <a href="course-ba.html" class="nav-dropdown-link"><span class="nav-dropdown-link-icon">&#128269;</span> Certified Business Analyst</a>
+              <a href="course-ai-prompting.html" class="nav-dropdown-link"><span class="nav-dropdown-link-icon">&#129302;</span> AI Prompting &amp; Automation</a>
+              <a href="course-smm.html" class="nav-dropdown-link"><span class="nav-dropdown-link-icon">&#128241;</span> Social Media Marketing</a>
+              <a href="b2c.html" class="nav-dropdown-link"><span class="nav-dropdown-link-icon">&#9889;</span> Scrum Master Certification</a>
+              <a href="b2c.html" class="nav-dropdown-link"><span class="nav-dropdown-link-icon">&#127919;</span> Change Management Professional</a>
+              <a href="b2c.html" class="nav-dropdown-link"><span class="nav-dropdown-link-icon">&#128200;</span> Digital Marketing Strategy</a>
+            </div>
+          </div>
+          <div class="nav-dropdown-divider"></div>
+          <a href="tailor-course.html" class="nav-dropdown-link"><span class="nav-dropdown-link-icon">&#9986;</span> Tailor a Course</a>
+        </div>
+      </div>
+      <a href="why-us.html" class="nav-link">Why Us?</a>
+      <div class="nav-item" id="nav-resources">
+        <button class="nav-item-trigger">Resources <span class="nav-item-arrow">&#9662;</span></button>
+        <div class="nav-item-dropdown">
+          <a href="#" class="nav-dropdown-link"><span class="nav-dropdown-link-icon">&#128214;</span> Customer Stories</a>
+          <a href="#" class="nav-dropdown-link"><span class="nav-dropdown-link-icon">&#128196;</span> Course Templates</a>
+          <a href="#" class="nav-dropdown-link"><span class="nav-dropdown-link-icon">&#10067;</span> Help Center</a>
+          <a href="#" class="nav-dropdown-link"><span class="nav-dropdown-link-icon">&#128218;</span> Knowledge Hub</a>
+          <div class="nav-dropdown-divider"></div>
+          <a href="faq.html" class="nav-dropdown-link"><span class="nav-dropdown-link-icon">&#128172;</span> FAQ</a>
+        </div>
+      </div>
+      <a href="pricing.html" class="nav-link">Pricing</a>
+    </div>
+    <div class="nav-actions">
+      <div class="lang-wrap">
+        <button class="btn-ghost" style="font-size:.88rem;padding:8px 14px">🌐 EN ▾</button>
+        <div class="lang-dropdown">
+          <button>🇬🇧 English</button>
+          <button>🇷🇺 Русский</button>
+          <button>🇲🇳 Монгол</button>
+        </div>
+      </div>
+      <a href="cart.html" class="nav-cart" title="Cart">🛒<span class="cart-count">0</span></a>
+      <a href="book-a-demo.html" class="btn-primary" style="font-size:.88rem;padding:8px 14px">Book a Demo</a>
+    </div>
+  </div>
+</nav>
+
+<div class="container">
+  <div class="course-layout">
+
+    <!-- MAIN CONTENT -->
+    <div class="course-main">
+
+      <!-- Breadcrumb -->
+      <div style="padding:20px 0 0;font-size:.83rem;color:var(--text-muted)">
+        <a href="index.html" style="color:var(--text-muted)">Home</a> ›
+        <a href="b2b.html" style="color:var(--text-muted)">For Business</a> ›
+        <span style="color:var(--text-dark)">Corporate Data Strategy &amp; BI</span>
+      </div>
+
+      <!-- Course Hero -->
+      <div class="course-hero" style="background:linear-gradient(135deg,#0f766e,#14B8A6);margin-top:20px">
+        <div class="course-hero-inner">
+          <span class="course-hero-badge">Data &amp; BI</span>
+          <h1 class="course-title">Corporate Data Strategy &amp; Business Intelligence</h1>
+          <div class="course-stats-row">
+            <div class="cstat"><span class="cstat-icon">⏱</span> 2 Days</div>
+            <div class="cstat"><span class="cstat-icon">👥</span> Business Leaders &amp; Analysts</div>
+            <div class="cstat"><span class="cstat-icon">💻</span> Online &amp; Offline</div>
+            <div class="cstat"><span class="cstat-icon">📜</span> Certificate Included</div>
+            <div class="cstat"><span class="cstat-icon">💬</span> EN / RU / MN</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- About -->
+      <div class="course-intro">
+        <h2>About This Program</h2>
+        <p>Transform how your organization uses data to make decisions. This 2-day program gives business leaders and analysts a practical framework to build data strategy, establish governance, design meaningful KPIs, select the right BI tools, and create an executive dashboard culture. No deep technical background required — this is strategy and leadership, applied to the world of data.</p>
+      </div>
+
+      <!-- Curriculum -->
+      <div class="curriculum">
+        <h2>Full Curriculum</h2>
+
+        <div class="curric-block">
+          <button class="curric-header">
+            <span class="curric-num">1</span>
+            <span class="curric-title">Data Strategy Foundations</span>
+            <span class="curric-arrow">▶</span>
+          </button>
+          <div class="curric-body">
+            <div class="curric-topic">What a data strategy is (and what it is not) — scope, purpose, and business alignment</div>
+            <div class="curric-topic">The data maturity model: assessing where your organization sits across 5 dimensions</div>
+            <div class="curric-topic">Identifying your critical data assets — the data that actually drives competitive advantage</div>
+            <div class="curric-topic">Data strategy archetypes: defensive (governance/compliance) vs. offensive (insights/innovation)</div>
+            <div class="curric-topic">Workshop: drafting the strategic objectives of your organization's data function</div>
+          </div>
+        </div>
+
+        <div class="curric-block">
+          <button class="curric-header">
+            <span class="curric-num">2</span>
+            <span class="curric-title">Data Governance &amp; Quality</span>
+            <span class="curric-arrow">▶</span>
+          </button>
+          <div class="curric-body">
+            <div class="curric-topic">What data governance means in practice: ownership, stewardship, and accountability structures</div>
+            <div class="curric-topic">Establishing a Data Governance Council — roles, responsibilities, and operating cadence</div>
+            <div class="curric-topic">Data quality dimensions: accuracy, completeness, consistency, timeliness, and validity</div>
+            <div class="curric-topic">Building a data catalogue and business glossary — solving the "what does this metric mean?" problem</div>
+            <div class="curric-topic">GDPR, data residency, and regulatory compliance considerations for enterprise data</div>
+          </div>
+        </div>
+
+        <div class="curric-block">
+          <button class="curric-header">
+            <span class="curric-num">3</span>
+            <span class="curric-title">KPIs, Metrics &amp; OKRs</span>
+            <span class="curric-arrow">▶</span>
+          </button>
+          <div class="curric-body">
+            <div class="curric-topic">The difference between KPIs, metrics, leading indicators, and lagging indicators</div>
+            <div class="curric-topic">Connecting metrics to strategy: the balanced scorecard and OKR frameworks</div>
+            <div class="curric-topic">Designing KPIs that are owned, measurable, and actually influence behavior</div>
+            <div class="curric-topic">Common KPI anti-patterns: vanity metrics, conflicting incentives, and metric overload</div>
+            <div class="curric-topic">Workshop: designing a KPI framework for a business unit represented in the room</div>
+          </div>
+        </div>
+
+        <div class="curric-block">
+          <button class="curric-header">
+            <span class="curric-num">4</span>
+            <span class="curric-title">BI Tools &amp; Technology Selection</span>
+            <span class="curric-arrow">▶</span>
+          </button>
+          <div class="curric-body">
+            <div class="curric-topic">The modern BI stack: data warehouses, ETL/ELT pipelines, semantic layers, and visualization tools</div>
+            <div class="curric-topic">Evaluating the major platforms: Power BI, Tableau, Looker, Qlik, and Metabase</div>
+            <div class="curric-topic">Build vs. buy vs. integrate: making the right technology investment decision</div>
+            <div class="curric-topic">Cloud data platforms — Snowflake, BigQuery, Redshift — and how to choose between them</div>
+            <div class="curric-topic">Governance of the BI environment: semantic layer, version control, and access management</div>
+          </div>
+        </div>
+
+        <div class="curric-block">
+          <button class="curric-header">
+            <span class="curric-num">5</span>
+            <span class="curric-title">Dashboard Design &amp; Storytelling with Data</span>
+            <span class="curric-arrow">▶</span>
+          </button>
+          <div class="curric-body">
+            <div class="curric-topic">Principles of effective dashboard design: audience, purpose, hierarchy, and visual grammar</div>
+            <div class="curric-topic">Choosing the right chart type for your data — and the most common visualization mistakes to avoid</div>
+            <div class="curric-topic">Designing executive dashboards that drive decisions, not just display numbers</div>
+            <div class="curric-topic">Narrative data storytelling: structuring insight presentations for board and leadership audiences</div>
+            <div class="curric-topic">Live critique workshop: reviewing and redesigning a real dashboard submitted by participants</div>
+          </div>
+        </div>
+
+        <div class="curric-block">
+          <button class="curric-header">
+            <span class="curric-num">6</span>
+            <span class="curric-title">Building a Data-Driven Culture</span>
+            <span class="curric-arrow">▶</span>
+          </button>
+          <div class="curric-body">
+            <div class="curric-topic">What a data-driven culture looks like — and the leadership behaviors that create or prevent it</div>
+            <div class="curric-topic">Data literacy programs: upskilling non-technical stakeholders across the organization</div>
+            <div class="curric-topic">The Chief Data Officer role and how to build a high-performing data team</div>
+            <div class="curric-topic">Measuring data culture maturity and tracking progress over time</div>
+            <div class="curric-topic">90-day data strategy action plan: prioritizing quick wins and long-term initiatives</div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Trainer -->
+      <div class="trainer-card">
+        <h2>Your Trainer</h2>
+        <div class="trainer-inner">
+          <div class="trainer-avatar-placeholder" style="background:linear-gradient(135deg,#0f766e,#14B8A6)">RM</div>
+          <div class="trainer-info">
+            <div class="trainer-name">Dr. Raj Mehta</div>
+            <div class="trainer-title">Corporate Data Strategy &amp; Analytics Lead</div>
+            <p class="trainer-bio">Dr. Raj Mehta is an ex-Deloitte Analytics Practice Lead with a PhD in Information Systems. He has designed data strategies for over 30 enterprise organizations across EMEA and APAC, spanning financial services, retail, healthcare, and government. A sought-after speaker and advisor, Raj brings deep technical knowledge with an accessible business-first teaching style that resonates with both technical and non-technical audiences.</p>
+            <div class="trainer-creds">
+              <span class="cred-badge">Ex-Deloitte Practice Lead</span>
+              <span class="cred-badge">PhD Information Systems</span>
+              <span class="cred-badge">Certified Data Management Professional</span>
+              <span class="cred-badge">18+ Years</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Volume Discounts -->
+      <div style="background:var(--bg-light);border:1.5px solid var(--border);border-radius:var(--radius-lg);padding:28px;margin-bottom:32px">
+        <h2 style="font-size:1.1rem;font-weight:700;color:var(--text-dark);margin-bottom:16px">Volume Discounts for Teams</h2>
+        <table class="vol-table">
+          <thead><tr><th>Team Size</th><th>Discount</th><th>Includes</th></tr></thead>
+          <tbody>
+            <tr><td>1–5 participants</td><td><span class="vol-discount-pill vol-disc-std">Standard pricing</span></td><td>Standard booking and support</td></tr>
+            <tr><td>6–20 participants</td><td><span class="vol-discount-pill vol-disc-green">15% off</span></td><td>Priority scheduling, group invoicing</td></tr>
+            <tr><td>21–50 participants</td><td><span class="vol-discount-pill vol-disc-blue">25% off</span></td><td>Dedicated account manager, customized materials</td></tr>
+            <tr><td>50+ participants</td><td><span class="vol-discount-pill vol-disc-gold">Custom pricing</span></td><td>Fully tailored program, on-site delivery, branded certificates</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+    </div>
+
+    <!-- ENQUIRY SIDEBAR -->
+    <div class="course-sidebar">
+      <div class="booking-widget">
+        <div class="bw-header">
+          <div class="bw-price-main">$1,299</div>
+          <div class="bw-price-sub">per person · 2-day intensive</div>
+          <div class="bw-price-mnt">≈ ₮4,676,400 MNT · Volume discounts available</div>
+        </div>
+
+        <div class="bw-divider"></div>
+
+        <div style="font-size:.95rem;font-weight:700;color:var(--text-dark);margin-bottom:18px">Enquire for Your Team</div>
+
+        <form id="enquiry-form" onsubmit="submitEnquiry(event)">
+          <div class="bw-step">
+            <div class="bw-label">Your Name *</div>
+            <input type="text" class="enquiry-input" id="eq-name" placeholder="Jane Smith" required>
+          </div>
+          <div class="bw-step">
+            <div class="bw-label">Company *</div>
+            <input type="text" class="enquiry-input" id="eq-company" placeholder="Acme Corporation" required>
+          </div>
+          <div class="bw-step">
+            <div class="bw-label">Work Email *</div>
+            <input type="email" class="enquiry-input" id="eq-email" placeholder="jane@company.com" required>
+          </div>
+          <div class="bw-step">
+            <div class="bw-label">Phone Number</div>
+            <input type="tel" class="enquiry-input" id="eq-phone" placeholder="+1 555 000 0000">
+          </div>
+          <div class="bw-step">
+            <div class="bw-label">Team Size *</div>
+            <select class="enquiry-input" id="eq-size" required>
+              <option value="">Select team size…</option>
+              <option>1–5 people (standard pricing)</option>
+              <option>6–20 people (15% discount)</option>
+              <option>21–50 people (25% discount)</option>
+              <option>50+ people (custom pricing)</option>
+            </select>
+          </div>
+          <div class="bw-step">
+            <div class="bw-label">Preferred Delivery</div>
+            <select class="enquiry-input" id="eq-delivery">
+              <option value="">Select preference…</option>
+              <option>Online (Zoom / Google Meet)</option>
+              <option>Offline — at our premises</option>
+              <option>Offline — at your premises</option>
+              <option>Flexible / discuss with us</option>
+            </select>
+          </div>
+          <div class="bw-step">
+            <div class="bw-label">Message (optional)</div>
+            <textarea class="enquiry-input" id="eq-message" placeholder="Any specific requirements, dates, or questions…"></textarea>
+          </div>
+          <button type="submit" class="add-cart-btn" style="margin-top:4px">Send Enquiry →</button>
+        </form>
+
+        <div class="bw-divider"></div>
+        <div style="font-size:.78rem;color:var(--text-muted);text-align:center;line-height:1.6">
+          🤝 Dedicated account manager · 💰 Volume discounts · 📜 Certificate included · ⚡ Response within 24 hours
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer class="footer" style="margin-top:60px">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="index.html" class="nav-logo"><span class="logo-icon">🎓</span><span class="logo-text">The Learning Deck</span></a>
+        <p>Master in-demand professional skills. Online &amp; offline training. Globally recognized certificates.</p>
+        <div class="footer-langs">Available in: 🇬🇧 EN &nbsp;|&nbsp; 🇷🇺 RU &nbsp;|&nbsp; 🇲🇳 MN</div>
+      </div>
+      <div class="footer-links">
+        <h4>Business Courses</h4>
+        <ul>
+          <li><a href="b2b-course-leadership.html">Leadership &amp; Change</a></li>
+          <li><a href="b2b-course-agile.html">Agile Transformation</a></li>
+          <li><a href="b2b-course-data.html">Data Strategy &amp; BI</a></li>
+          <li><a href="b2b-course-digital.html">Digital Transformation</a></li>
+          <li><a href="b2b-course-ai-business.html">AI for Business</a></li>
+        </ul>
+      </div>
+      <div class="footer-links">
+        <h4>Learn</h4>
+        <ul>
+          <li><a href="b2c.html">For Individuals</a></li>
+          <li><a href="b2b.html">For Business</a></li>
+          <li><a href="cart.html">My Cart</a></li>
+          <li><a href="pricing.html">Pricing</a></li>
+        </ul>
+      </div>
+      <div class="footer-links">
+        <h4>Company</h4>
+        <ul>
+          <li><a href="#">About Us</a></li>
+          <li><a href="#">Contact</a></li>
+          <li><a href="#">Privacy Policy</a></li>
+          <li><a href="#">Terms of Service</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">© 2026 The Learning Deck. All rights reserved.</div>
+  </div>
+</footer>
+
+<script src="script.js"></script>
+<script>
+function submitEnquiry(e) {
+  e.preventDefault();
+  var name = document.getElementById('eq-name').value;
+  var company = document.getElementById('eq-company').value;
+  var size = document.getElementById('eq-size').value;
+  alert('Thank you, ' + name + '!\n\nWe\'ve received your enquiry for "Corporate Data Strategy & Business Intelligence" on behalf of ' + company + ' (' + size + ').\n\nOur corporate training team will contact you within 24 hours with a customized proposal.\n\nEmail: corporate@thelearningdeck.com\nPhone: +44 20 1234 5678');
+  document.getElementById('enquiry-form').reset();
+}
+</script>
+</body>
+</html>

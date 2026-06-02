@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Your Cart — The Learning Deck</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="nav">
+  <div class="container nav-inner">
+    <a href="index.html" class="nav-logo"><span class="logo-icon">🎓</span><span class="logo-text">The Learning Deck</span></a>
+    <div class="nav-links">
+      <div class="nav-item" id="nav-our-courses">
+        <button class="nav-item-trigger">Our Courses <span class="nav-item-arrow">&#9662;</span></button>
+        <div class="nav-item-dropdown">
+          <div class="has-flyout">
+            <a href="b2b.html" class="nav-dropdown-link nav-dropdown-link--parent">
+              <span class="nav-dropdown-link-icon">&#127970;</span> Skills for Business <span class="flyout-arrow">&#9658;</span>
+            </a>
+            <div class="nav-flyout">
+              <span class="nav-flyout-header">7 Programs</span>
+              <a href="b2b-course-leadership.html" class="nav-dropdown-link"><span class="nav-dropdown-link-icon">&#128084;</span> Leadership &amp; Change Management</a>
+              <a href="b2b-course-agile.html" class="nav-dropdown-link"><span class="nav-dropdown-link-icon">&#9889;</span> Agile Transformation</a>
+              <a href="b2b-course-data.html" class="nav-dropdown-link"><span class="nav-dropdown-link-icon">&#128200;</span> Corporate Data Strategy &amp; BI</a>
+              <a href="b2b-course-digital.html" class="nav-dropdown-link"><span class="nav-dropdown-link-icon">&#128260;</span> Digital Transformation Strategy</a>
+              <a href="b2b-course-ai-business.html" class="nav-dropdown-link"><span class="nav-dropdown-link-icon">&#129504;</span> AI Integration in Business</a>
+              <a href="b2b.html" class="nav-dropdown-link"><span class="nav-dropdown-link-icon">&#128203;</span> Project Management for Teams</a>
+              <a href="b2b.html" class="nav-dropdown-link"><span class="nav-dropdown-link-icon">&#127760;</span> Corporate Communication &amp; Influence</a>
+            </div>
+          </div>
+          <div class="has-flyout">
+            <a href="b2c.html" class="nav-dropdown-link nav-dropdown-link--parent">
+              <span class="nav-dropdown-link-icon">&#127891;</span> Skills for Individuals <span class="flyout-arrow">&#9658;</span>
+            </a>
+            <div class="nav-flyout">
+              <span class="nav-flyout-header">8 Programs</span>
+              <a href="course-pmp.html" class="nav-dropdown-link"><span class="nav-dropdown-link-icon">&#128202;</span> PMP &mdash; Project Management Professional</a>
+              <a href="course-prince2.html" class="nav-dropdown-link"><span class="nav-dropdown-link-icon">&#128203;</span> PRINCE2 Foundation &amp; Practitioner</a>
+              <a href="course-ba.html" class="nav-dropdown-link"><span class="nav-dropdown-link-icon">&#128269;</span> Certified Business Analyst</a>
+              <a href="course-ai-prompting.html" class="nav-dropdown-link"><span class="nav-dropdown-link-icon">&#129302;</span> AI Prompting &amp; Automation</a>
+              <a href="course-smm.html" class="nav-dropdown-link"><span class="nav-dropdown-link-icon">&#128241;</span> Social Media Marketing</a>
+              <a href="b2c.html" class="nav-dropdown-link"><span class="nav-dropdown-link-icon">&#9889;</span> Scrum Master Certification</a>
+              <a href="b2c.html" class="nav-dropdown-link"><span class="nav-dropdown-link-icon">&#127919;</span> Change Management Professional</a>
+              <a href="b2c.html" class="nav-dropdown-link"><span class="nav-dropdown-link-icon">&#128200;</span> Digital Marketing Strategy</a>
+            </div>
+          </div>
+          <div class="nav-dropdown-divider"></div>
+          <a href="tailor-course.html" class="nav-dropdown-link"><span class="nav-dropdown-link-icon">&#9986;</span> Tailor a Course</a>
+        </div>
+      </div>
+      <a href="why-us.html" class="nav-link">Why Us?</a>
+      <div class="nav-item" id="nav-resources">
+        <button class="nav-item-trigger">Resources <span class="nav-item-arrow">&#9662;</span></button>
+        <div class="nav-item-dropdown">
+          <a href="#" class="nav-dropdown-link"><span class="nav-dropdown-link-icon">&#128214;</span> Customer Stories</a>
+          <a href="#" class="nav-dropdown-link"><span class="nav-dropdown-link-icon">&#128196;</span> Course Templates</a>
+          <a href="#" class="nav-dropdown-link"><span class="nav-dropdown-link-icon">&#10067;</span> Help Center</a>
+          <a href="#" class="nav-dropdown-link"><span class="nav-dropdown-link-icon">&#128218;</span> Knowledge Hub</a>
+          <div class="nav-dropdown-divider"></div>
+          <a href="faq.html" class="nav-dropdown-link"><span class="nav-dropdown-link-icon">&#128172;</span> FAQ</a>
+        </div>
+      </div>
+      <a href="pricing.html" class="nav-link">Pricing</a>
+    </div>
+    <div class="nav-actions">
+      <div class="lang-wrap">
+        <button class="btn-ghost" style="font-size:.88rem;padding:8px 14px">🌐 EN ▾</button>
+        <div class="lang-dropdown">
+          <button>🇬🇧 English</button>
+          <button>🇷🇺 Русский</button>
+          <button>🇲🇳 Монгол</button>
+        </div>
+      </div>
+      <a href="cart.html" class="nav-cart" title="Cart">🛒<span class="cart-count">0</span></a>
+      <a href="book-a-demo.html" class="btn-primary" style="font-size:.88rem;padding:8px 14px">Book a Demo</a>
+    </div>
+  </div>
+</nav>
+
+<!-- CART PAGE -->
+<div class="cart-page">
+  <div class="container">
+    <div class="cart-layout">
+
+      <!-- LEFT: Cart Items -->
+      <div>
+        <h1 class="cart-heading">Your Cart 🛒</h1>
+        <div id="cart-items-container">
+          <!-- Rendered by JS -->
+          <div class="empty-cart">
+            <div class="empty-cart-icon">🛒</div>
+            <h2>Your cart is empty</h2>
+            <p>You haven't added any sessions yet. Browse our courses and book your spot!</p>
+            <a href="b2c.html" class="btn-primary">Browse Courses →</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- RIGHT: Summary -->
+      <div id="cart-summary-container">
+        <!-- Rendered by JS when items exist -->
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="index.html" class="nav-logo"><span class="logo-icon">🎓</span><span class="logo-text">The Learning Deck</span></a>
+        <p>Master in-demand professional skills. Online &amp; offline training. Globally recognized certificates.</p>
+        <div class="footer-langs">Available in: 🇬🇧 EN &nbsp;|&nbsp; 🇷🇺 RU &nbsp;|&nbsp; 🇲🇳 MN</div>
+      </div>
+      <div class="footer-links">
+        <h4>Courses</h4>
+        <ul>
+          <li><a href="course-pmp.html">PMP Certification</a></li>
+          <li><a href="course-prince2.html">Prince2</a></li>
+          <li><a href="course-ba.html">Business Analysis</a></li>
+          <li><a href="course-ai-prompting.html">AI Prompting</a></li>
+          <li><a href="course-smm.html">Social Media Marketing</a></li>
+        </ul>
+      </div>
+      <div class="footer-links">
+        <h4>Learn</h4>
+        <ul>
+          <li><a href="b2c.html">For Individuals</a></li>
+          <li><a href="b2b.html">For Business</a></li>
+          <li><a href="cart.html">My Cart</a></li>
+          <li><a href="pricing.html">Pricing</a></li>
+        </ul>
+      </div>
+      <div class="footer-links">
+        <h4>Company</h4>
+        <ul>
+          <li><a href="#">About Us</a></li>
+          <li><a href="#">Contact</a></li>
+          <li><a href="#">Privacy Policy</a></li>
+          <li><a href="#">Terms of Service</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">© 2026 The Learning Deck. All rights reserved.</div>
+  </div>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>

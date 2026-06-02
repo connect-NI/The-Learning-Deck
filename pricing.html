@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pricing — The Learning Deck</title>
+<link rel="stylesheet" href="styles.css">
+<style>
+/* ── PRICING PAGE SPECIFIC ── */
+.pricing-tabs-wrap { text-align: center; margin-bottom: 52px; }
+.pricing-tabs { display: inline-flex; background: #fff; border-radius: 12px; padding: 6px; box-shadow: var(--shadow-sm); gap: 8px; }
+.pricing-tab-btn { padding: 10px 32px; border-radius: 8px; font-size: .92rem; font-weight: 600; color: var(--text-muted); border: none; background: transparent; cursor: pointer; transition: all .2s; }
+.pricing-tab-btn.active { background: var(--primary-gradient); color: #fff; box-shadow: 0 4px 12px rgba(79,70,229,.3); }
+.pricing-tab-panel { display: none; }
+.pricing-tab-panel.active { display: block; }
+
+.pricing-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-bottom: 48px; }
+.pricing-card { background: #fff; border: 1.5px solid var(--border); border-radius: var(--radius-lg); overflow: hidden; display: flex; flex-direction: column; transition: all .3s; position: relative; }
+.pricing-card:hover { transform: translateY(-6px); box-shadow: var(--shadow-lg); border-color: transparent; }
+.pricing-card.featured { border-color: var(--primary); box-shadow: 0 0 0 3px rgba(79,70,229,.15); }
+.pricing-card-badge { position: absolute; top: 20px; right: 20px; background: var(--primary-gradient); color: #fff; font-size: .68rem; font-weight: 700; text-transform: uppercase; letter-spacing: .08em; padding: 4px 12px; border-radius: 100px; }
+.pricing-card-accent { height: 5px; }
+.pricing-card-body { padding: 28px 24px; flex: 1; display: flex; flex-direction: column; }
+.pricing-card-icon { font-size: 2.2rem; margin-bottom: 12px; }
+.pricing-card-tag { display: inline-block; font-size: .7rem; font-weight: 600; text-transform: uppercase; letter-spacing: .08em; padding: 3px 10px; border-radius: 100px; margin-bottom: 12px; }
+.pricing-card-name { font-size: 1.1rem; font-weight: 800; color: var(--text-dark); margin-bottom: 6px; }
+.pricing-card-sub { font-size: .83rem; color: var(--text-muted); margin-bottom: 20px; line-height: 1.5; }
+.pricing-divider { height: 1px; background: var(--border); margin-bottom: 20px; }
+.pricing-price-block { margin-bottom: 24px; }
+.pricing-from { font-size: .75rem; color: var(--text-muted); margin-bottom: 2px; }
+.pricing-amount { font-size: 2.4rem; font-weight: 900; color: var(--text-dark); line-height: 1; }
+.pricing-amount sup { font-size: 1.1rem; font-weight: 700; vertical-align: top; margin-top: 6px; display: inline-block; }
+.pricing-mode { font-size: .8rem; color: var(--text-muted); margin-top: 4px; }
+.pricing-mnt { font-size: .78rem; color: var(--text-muted); margin-top: 2px; }
+.pricing-features { display: flex; flex-direction: column; gap: 10px; margin-bottom: 24px; flex: 1; }
+.pricing-feature { display: flex; align-items: flex-start; gap: 10px; font-size: .855rem; color: var(--text-body); line-height: 1.45; }
+.pricing-feature-check { color: var(--success); font-weight: 700; flex-shrink: 0; margin-top: 1px; }
+.pricing-card-cta { display: block; padding: 12px; border-radius: 10px; text-align: center; font-size: .9rem; font-weight: 700; background: var(--primary-gradient); color: #fff; transition: all .2s; margin: 0 24px 24px; }
+.pricing-card-cta:hover { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(79,70,229,.4); }
+.pricing-card-cta.amber { background: linear-gradient(135deg,#F59E0B,#D97706); }
+.pricing-card-cta.amber:hover { box-shadow: 0 6px 20px rgba(245,158,11,.4); }
+.pricing-meta-badges { display: flex; gap: 6px; margin-bottom: 20px; flex-wrap: wrap; }
+.pricing-meta-badge { display: flex; align-items: center; gap: 4px; font-size: .72rem; font-weight: 500; padding: 3px 10px; background: var(--bg-section); border: 1px solid var(--border); border-radius: 100px; color: var(--text-muted); }
+
+/* B2B pricing table */
+.b2b-pricing-intro { max-width: 680px; margin: 0 auto 52px; text-align: center; }
+.b2b-pricing-intro p { font-size: 1rem; color: var(--text-muted); line-height: 1.7; }
+.b2b-table-wrap { background: #fff; border: 1.5px solid var(--border); border-radius: var(--radius-lg); overflow: hidden; margin-bottom: 48px; }
+.b2b-pricing-table { width: 100%; border-collapse: collapse; }
+.b2b-pricing-table thead { background: var(--primary-gradient); }
+.b2b-pricing-table th { padding: 18px 20px; text-align: left; color: #fff; font-size: .8rem; font-weight: 700; text-transform: uppercase; letter-spacing: .07em; }
+.b2b-pricing-table th:not(:first-child) { text-align: center; }
+.b2b-pricing-table td { padding: 16px 20px; border-bottom: 1px solid var(--border); font-size: .9rem; color: var(--text-body); vertical-align: middle; }
+.b2b-pricing-table td:not(:first-child) { text-align: center; font-weight: 600; color: var(--text-dark); }
+.b2b-pricing-table tr:last-child td { border-bottom: none; }
+.b2b-pricing-table tr:hover td { background: var(--bg-light); }
+.b2b-table-icon { font-size: 1.3rem; margin-right: 8px; vertical-align: middle; }
+.b2b-table-name { font-weight: 700; color: var(--text-dark); }
+.b2b-table-days { font-size: .78rem; color: var(--text-muted); font-weight: 400; }
+.b2b-discount-tag { display: inline-block; font-size: .7rem; font-weight: 700; padding: 2px 8px; border-radius: 100px; background: rgba(16,185,129,.12); color: #059669; margin-left: 6px; }
+
+/* Volume pricing cards */
+.volume-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-bottom: 48px; }
+.volume-card { background: #fff; border: 1.5px solid var(--border); border-radius: var(--radius); padding: 22px 18px; text-align: center; transition: all .25s; }
+.volume-card:hover { border-color: var(--primary-light); box-shadow: var(--shadow-md); }
+.volume-card.highlight { border-color: var(--primary); background: rgba(79,70,229,.03); }
+.volume-pax { font-size: 1.05rem; font-weight: 800; color: var(--text-dark); margin-bottom: 4px; }
+.volume-discount { font-size: 1.6rem; font-weight: 900; margin-bottom: 4px; }
+.volume-disc-label { font-size: .78rem; color: var(--text-muted); }
+
+/* Currency toggle */
+.currency-toggle-wrap { display: flex; align-items: center; justify-content: center; gap: 14px; margin-bottom: 40px; flex-wrap: wrap; }
+.currency-rate-pill { font-size: .78rem; color: var(--text-muted); background: #fff; border: 1px solid var(--border); padding: 5px 13px; border-radius: 100px; }
+.currency-toggle { display: inline-flex; background: #fff; border: 1.5px solid var(--border); border-radius: 100px; padding: 4px; gap: 3px; box-shadow: var(--shadow-sm); }
+.currency-btn { padding: 7px 22px; border-radius: 100px; font-size: .88rem; font-weight: 700; border: none; background: transparent; color: var(--text-muted); cursor: pointer; transition: all .2s; white-space: nowrap; }
+.currency-btn.active { background: var(--primary-gradient); color: #fff; box-shadow: 0 2px 10px rgba(79,70,229,.3); }
+
+/* CTA band */
+.pricing-cta-band { background: var(--primary-gradient); border-radius: var(--radius-lg); padding: 52px 40px; text-align: center; color: #fff; margin-bottom: 0; }
+.pricing-cta-band h2 { font-size: 1.8rem; font-weight: 800; margin-bottom: 10px; }
+.pricing-cta-band p { font-size: 1rem; opacity: .85; max-width: 500px; margin: 0 auto 28px; line-height: 1.65; }
+.pricing-cta-band-btns { display: flex; justify-content: center; gap: 14px; flex-wrap: wrap; }
+
+@media (max-width: 1024px) {
+  .pricing-grid { grid-template-columns: repeat(2, 1fr); }
+  .volume-grid { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 700px) {
+  .pricing-grid { grid-template-columns: 1fr; }
+  .volume-grid { grid-template-columns: repeat(2, 1fr); }
+  .b2b-pricing-table th, .b2b-pricing-table td { padding: 12px 14px; font-size: .8rem; }
+  .pricing-cta-band { padding: 36px 20px; }
+}
+@media (max-width: 480px) {
+  .volume-grid { grid-template-columns: 1fr 1fr; }
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="nav">
+  <div class="container nav-inner">
+    <a href="index.html" class="nav-logo">
+      <span class="logo-icon">🎓</span>
+      <span class="logo-text">The Learning Deck</span>
+    </a>
+    <div class="nav-links">
+      <div class="nav-item" id="nav-our-courses">
+        <button class="nav-item-trigger">Our Courses <span class="nav-item-arrow">&#9662;</span></button>
+        <div class="nav-item-dropdown">
+          <div class="has-flyout">
+            <a href="b2b.html" class="nav-dropdown-link nav-dropdown-link--parent">
+              <span class="nav-dropdown-link-icon">&#127970;</span> Skills for Business <span class="flyout-arrow">&#9658;</span>
+            </a>
+            <div class="nav-flyout">
+              <span class="nav-flyout-header">7 Programs</span>
+              <a href="b2b-course-leadership.html" class="nav-dropdown-link"><span class="nav-dropdown-link-icon">&#128084;</span> Leadership &amp; Change Management</a>
+              <a href="b2b-course-agile.html" class="nav-dropdown-link"><span class="nav-dropdown-link-icon">&#9889;</span> Agile Transformation</a>
+              <a href="b2b-course-data.html" class="nav-dropdown-link"><span class="nav-dropdown-link-icon">&#128200;</span> Corporate Data Strategy &amp; BI</a>
+              <a href="b2b-course-digital.html" class="nav-dropdown-link"><span class="nav-dropdown-link-icon">&#128260;</span> Digital Transformation Strategy</a>
+              <a href="b2b-course-ai-business.html" class="nav-dropdown-link"><span class="nav-dropdown-link-icon">&#129504;</span> AI Integration in Business</a>
+              <a href="b2b.html" class="nav-dropdown-link"><span class="nav-dropdown-link-icon">&#128203;</span> Project Management for Teams</a>
+              <a href="b2b.html" class="nav-dropdown-link"><span class="nav-dropdown-link-icon">&#127760;</span> Corporate Communication &amp; Influence</a>
+            </div>
+          </div>
+          <div class="has-flyout">
+            <a href="b2c.html" class="nav-dropdown-link nav-dropdown-link--parent">
+              <span class="nav-dropdown-link-icon">&#127891;</span> Skills for Individuals <span class="flyout-arrow">&#9658;</span>
+            </a>
+            <div class="nav-flyout">
+              <span class="nav-flyout-header">8 Programs</span>
+              <a href="course-pmp.html" class="nav-dropdown-link"><span class="nav-dropdown-link-icon">&#128202;</span> PMP &mdash; Project Management Professional</a>
+              <a href="course-prince2.html" class="nav-dropdown-link"><span class="nav-dropdown-link-icon">&#128203;</span> PRINCE2 Foundation &amp; Practitioner</a>
+              <a href="course-ba.html" class="nav-dropdown-link"><span class="nav-dropdown-link-icon">&#128269;</span> Certified Business Analyst</a>
+              <a href="course-ai-prompting.html" class="nav-dropdown-link"><span class="nav-dropdown-link-icon">&#129302;</span> AI Prompting &amp; Automation</a>
+              <a href="course-smm.html" class="nav-dropdown-link"><span class="nav-dropdown-link-icon">&#128241;</span> Social Media Marketing</a>
+              <a href="b2c.html" class="nav-dropdown-link"><span class="nav-dropdown-link-icon">&#9889;</span> Scrum Master Certification</a>
+              <a href="b2c.html" class="nav-dropdown-link"><span class="nav-dropdown-link-icon">&#127919;</span> Change Management Professional</a>
+              <a href="b2c.html" class="nav-dropdown-link"><span class="nav-dropdown-link-icon">&#128200;</span> Digital Marketing Strategy</a>
+            </div>
+          </div>
+          <div class="nav-dropdown-divider"></div>
+          <a href="tailor-course.html" class="nav-dropdown-link"><span class="nav-dropdown-link-icon">&#9986;</span> Tailor a Course</a>
+        </div>
+      </div>
+      <a href="why-us.html" class="nav-link">Why Us?</a>
+      <div class="nav-item" id="nav-resources">
+        <button class="nav-item-trigger">Resources <span class="nav-item-arrow">&#9662;</span></button>
+        <div class="nav-item-dropdown">
+          <a href="#" class="nav-dropdown-link"><span class="nav-dropdown-link-icon">&#128214;</span> Customer Stories</a>
+          <a href="#" class="nav-dropdown-link"><span class="nav-dropdown-link-icon">&#128196;</span> Course Templates</a>
+          <a href="#" class="nav-dropdown-link"><span class="nav-dropdown-link-icon">&#10067;</span> Help Center</a>
+          <a href="#" class="nav-dropdown-link"><span class="nav-dropdown-link-icon">&#128218;</span> Knowledge Hub</a>
+          <div class="nav-dropdown-divider"></div>
+          <a href="faq.html" class="nav-dropdown-link"><span class="nav-dropdown-link-icon">&#128172;</span> FAQ</a>
+        </div>
+      </div>
+      <a href="pricing.html" class="nav-link active">Pricing</a>
+    </div>
+    <div class="nav-actions">
+      <div class="lang-wrap">
+        <button class="btn-ghost" style="font-size:.88rem;padding:8px 14px">🌐 EN ▾</button>
+        <div class="lang-dropdown">
+          <button>🇬🇧 English</button>
+          <button>🇷🇺 Русский</button>
+          <button>🇲🇳 Монгол</button>
+        </div>
+      </div>
+      <a href="cart.html" class="nav-cart" title="Cart">
+        🛒
+        <span class="cart-count">0</span>
+      </a>
+      <a href="book-a-demo.html" class="btn-primary" style="font-size:.88rem;padding:8px 14px">Book a Demo</a>
+    </div>
+  </div>
+</nav>
+
+<!-- PAGE HEADER -->
+<div class="page-header purple">
+  <div class="container page-header-inner">
+    <div class="page-header-breadcrumb">
+      <a href="index.html">Home</a>
+      <span>›</span>
+      <span>Pricing</span>
+    </div>
+    <h1>Simple, Transparent Pricing</h1>
+    <p>Every price includes your course materials, a globally recognized certificate, and full instructor support — no hidden fees.</p>
+  </div>
+</div>
+
+<!-- TABS + CONTENT -->
+<section class="section" style="background:var(--bg-section)">
+  <div class="container">
+
+    <!-- CURRENCY TOGGLE -->
+    <div class="currency-toggle-wrap">
+      <div class="currency-toggle">
+        <button class="currency-btn active" data-currency="usd">$ USD</button>
+        <button class="currency-btn" data-currency="mnt">₮ MNT</button>
+      </div>
+    </div>
+
+    <!-- BUSINESS PRICING -->
+    <div id="tab-business">
+
+      <div class="b2b-pricing-intro">
+        <p>All corporate courses are priced per person. The more seats you book, the more you save — volume discounts apply automatically at checkout. Custom quotes available for teams of 20+.</p>
+      </div>
+
+      <!-- Course pricing table -->
+      <div class="b2b-table-wrap anim anim-1">
+        <table class="b2b-pricing-table">
+          <thead>
+            <tr>
+              <th>Course</th>
+              <th>Duration</th>
+              <th id="th-online">Online / Person (USD)</th>
+              <th id="th-offline">Offline / Person (USD)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>
+                <span class="b2b-table-icon">👔</span>
+                <span class="b2b-table-name">Leadership &amp; Change Management</span>
+                <div class="b2b-table-days" style="padding-left:2rem">Corporate · Customizable</div>
+              </td>
+              <td style="text-align:center">2 Days</td>
+              <td class="b2b-price" data-usd="1199">$1,199</td>
+              <td class="b2b-price" data-usd="1499">$1,499</td>
+            </tr>
+            <tr>
+              <td>
+                <span class="b2b-table-icon">⚡</span>
+                <span class="b2b-table-name">Agile Transformation</span>
+                <div class="b2b-table-days" style="padding-left:2rem">Corporate · Customizable</div>
+              </td>
+              <td style="text-align:center">3 Days</td>
+              <td class="b2b-price" data-usd="799">$799</td>
+              <td class="b2b-price" data-usd="999">$999</td>
+            </tr>
+            <tr>
+              <td>
+                <span class="b2b-table-icon">📈</span>
+                <span class="b2b-table-name">Corporate Data Strategy &amp; BI</span>
+                <div class="b2b-table-days" style="padding-left:2rem">Corporate · Customizable</div>
+              </td>
+              <td style="text-align:center">2 Days</td>
+              <td class="b2b-price" data-usd="999">$999</td>
+              <td class="b2b-price" data-usd="1299">$1,299</td>
+            </tr>
+            <tr>
+              <td>
+                <span class="b2b-table-icon">🔄</span>
+                <span class="b2b-table-name">Digital Transformation Strategy</span>
+                <div class="b2b-table-days" style="padding-left:2rem">Corporate · Customizable</div>
+              </td>
+              <td style="text-align:center">2 Days</td>
+              <td class="b2b-price" data-usd="899">$899</td>
+              <td class="b2b-price" data-usd="1199">$1,199</td>
+            </tr>
+            <tr>
+              <td>
+                <span class="b2b-table-icon">🧠</span>
+                <span class="b2b-table-name">AI Integration in Business</span>
+                <div class="b2b-table-days" style="padding-left:2rem">Corporate · Customizable</div>
+              </td>
+              <td style="text-align:center">2 Days</td>
+              <td class="b2b-price" data-usd="849">$849</td>
+              <td class="b2b-price" data-usd="1099">$1,099</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Volume discounts -->
+      <div class="section-header" style="margin-bottom:32px">
+        <span class="section-tag">Volume Pricing</span>
+        <h2>The More You Train, The Less You Pay</h2>
+        <p>Discounts apply per-course, per-booking. Mix and match any courses.</p>
+      </div>
+
+      <div class="volume-grid anim anim-2">
+        <div class="volume-card">
+          <div class="volume-pax">1–4 seats</div>
+          <div class="volume-discount" style="color:var(--text-muted)">List price</div>
+          <div class="volume-disc-label">Standard rate</div>
+        </div>
+        <div class="volume-card highlight">
+          <div class="volume-pax">5–9 seats</div>
+          <div class="volume-discount" style="color:#059669">10% off</div>
+          <div class="volume-disc-label">Small team discount</div>
+        </div>
+        <div class="volume-card highlight">
+          <div class="volume-pax">10–19 seats</div>
+          <div class="volume-discount" style="color:var(--primary)">15% off</div>
+          <div class="volume-disc-label">Team discount</div>
+        </div>
+        <div class="volume-card" style="border-color:#D97706;background:rgba(245,158,11,.04)">
+          <div class="volume-pax">20+ seats</div>
+          <div class="volume-discount" style="color:#D97706">Custom</div>
+          <div class="volume-disc-label">Enterprise quote</div>
+        </div>
+      </div>
+
+      <!-- What's included for B2B -->
+      <div style="background:#fff;border:1.5px solid var(--border);border-radius:var(--radius-lg);padding:36px 40px;display:grid;grid-template-columns:1fr 1fr 1fr;gap:32px;margin-bottom:48px">
+        <div>
+          <div style="font-size:1.4rem;margin-bottom:10px">🎓</div>
+          <div style="font-size:.95rem;font-weight:700;color:var(--text-dark);margin-bottom:6px">Every Seat Includes</div>
+          <div style="font-size:.855rem;color:var(--text-muted);line-height:1.65">Live instruction, course materials, certificate of completion, and full instructor Q&amp;A access.</div>
+        </div>
+        <div>
+          <div style="font-size:1.4rem;margin-bottom:10px">🏢</div>
+          <div style="font-size:.95rem;font-weight:700;color:var(--text-dark);margin-bottom:6px">We Come to You</div>
+          <div style="font-size:.855rem;color:var(--text-muted);line-height:1.65">For groups of 10+, we can deliver on-site at your office or preferred venue in any of our 6 cities.</div>
+        </div>
+        <div>
+          <div style="font-size:1.4rem;margin-bottom:10px">📋</div>
+          <div style="font-size:.95rem;font-weight:700;color:var(--text-dark);margin-bottom:6px">Customizable Curriculum</div>
+          <div style="font-size:.855rem;color:var(--text-muted);line-height:1.65">Content can be tailored to your industry, team size, and specific learning objectives at no extra cost.</div>
+        </div>
+      </div>
+
+      <div class="pricing-cta-band anim anim-3">
+        <h2>Train Your Whole Team</h2>
+        <p>Get a custom quote for your organization. We'll tailor the course, date, and location to fit your needs.</p>
+        <div class="pricing-cta-band-btns">
+          <a href="b2b.html" class="btn-white">Request a Quote →</a>
+          <a href="b2b.html" class="btn-white-outline">Explore B2B Courses</a>
+        </div>
+      </div>
+
+    </div><!-- /tab-business -->
+
+  </div>
+</section>
+
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="index.html" class="nav-logo"><span class="logo-icon">🎓</span><span class="logo-text">The Learning Deck</span></a>
+        <p>Master in-demand professional skills. Online &amp; offline training. Globally recognized certificates.</p>
+        <div class="footer-langs">Available in: 🇬🇧 EN &nbsp;|&nbsp; 🇷🇺 RU &nbsp;|&nbsp; 🇲🇳 MN</div>
+      </div>
+      <div class="footer-links">
+        <h4>Courses</h4>
+        <ul>
+          <li><a href="course-pmp.html">PMP Certification</a></li>
+          <li><a href="course-prince2.html">Prince2</a></li>
+          <li><a href="course-ba.html">Business Analysis</a></li>
+          <li><a href="course-ai-prompting.html">AI Prompting</a></li>
+          <li><a href="course-smm.html">Social Media Marketing</a></li>
+        </ul>
+      </div>
+      <div class="footer-links">
+        <h4>Learn</h4>
+        <ul>
+          <li><a href="b2c.html">For Individuals</a></li>
+          <li><a href="b2b.html">For Business</a></li>
+          <li><a href="pricing.html">Pricing</a></li>
+          <li><a href="cart.html">My Cart</a></li>
+        </ul>
+      </div>
+      <div class="footer-links">
+        <h4>Company</h4>
+        <ul>
+          <li><a href="#">About Us</a></li>
+          <li><a href="#">Contact</a></li>
+          <li><a href="#">Privacy Policy</a></li>
+          <li><a href="#">Terms of Service</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">© 2026 The Learning Deck. All rights reserved.</div>
+  </div>
+</footer>
+
+<script src="script.js"></script>
+<script>
+var RATE = 3600;
+var activeCurrency = 'usd';
+
+function fmtNum(n) {
+  return n.toLocaleString();
+}
+
+function updatePrices() {
+  var isMnt = activeCurrency === 'mnt';
+
+  // Individual course cards
+  document.querySelectorAll('.pricing-price-block[data-online-usd]').forEach(function(block) {
+    var onlineUsd  = parseInt(block.dataset.onlineUsd);
+    var offlineUsd = parseInt(block.dataset.offlineUsd);
+
+    var sym     = block.querySelector('.cur-symbol');
+    var online  = block.querySelector('.price-online');
+    var offline = block.querySelector('.price-offline');
+    var equiv   = block.querySelector('.price-equiv');
+
+    if (isMnt) {
+      if (sym)     sym.textContent    = '₮';
+      if (online)  online.textContent  = fmtNum(onlineUsd  * RATE);
+      if (offline) offline.textContent = '₮' + fmtNum(offlineUsd * RATE);
+      if (equiv)   equiv.textContent   = '≈ $' + fmtNum(onlineUsd) + ' – $' + fmtNum(offlineUsd);
+    } else {
+      if (sym)     sym.textContent    = '$';
+      if (online)  online.textContent  = fmtNum(onlineUsd);
+      if (offline) offline.textContent = '$' + fmtNum(offlineUsd);
+      if (equiv)   equiv.textContent   = '≈ ₮' + fmtNum(onlineUsd * RATE) + ' – ₮' + fmtNum(offlineUsd * RATE);
+    }
+  });
+
+  // B2B table cells
+  document.querySelectorAll('.b2b-price[data-usd]').forEach(function(td) {
+    var usd = parseInt(td.dataset.usd);
+    td.textContent = isMnt ? '₮' + fmtNum(usd * RATE) : '$' + fmtNum(usd);
+  });
+
+  // B2B table column headers
+  var thOnline  = document.getElementById('th-online');
+  var thOffline = document.getElementById('th-offline');
+  if (thOnline)  thOnline.textContent  = isMnt ? 'Online / Person (MNT)'  : 'Online / Person (USD)';
+  if (thOffline) thOffline.textContent = isMnt ? 'Offline / Person (MNT)' : 'Offline / Person (USD)';
+}
+
+// Currency toggle
+document.querySelectorAll('.currency-btn').forEach(function(btn) {
+  btn.addEventListener('click', function() {
+    activeCurrency = this.dataset.currency;
+    document.querySelectorAll('.currency-btn').forEach(function(b) { b.classList.remove('active'); });
+    this.classList.add('active');
+    updatePrices();
+  });
+});
+
+</script>
+</body>
+</html>

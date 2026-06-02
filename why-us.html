@@ -1,0 +1,725 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Why Us — The Learning Deck</title>
+<link rel="stylesheet" href="styles.css">
+<style>
+/* ── WHY US PAGE SPECIFIC ── */
+.wu-section { padding: 80px 0; }
+.wu-section:nth-child(even) { background: var(--bg-section); }
+.wu-section:nth-child(odd) { background: #fff; }
+
+/* Story */
+.story-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center; }
+.story-text h2 { font-size: clamp(1.5rem, 3vw, 2.2rem); font-weight: 800; color: var(--text-dark); margin-bottom: 16px; line-height: 1.25; }
+.story-text p { font-size: .95rem; color: var(--text-body); line-height: 1.8; margin-bottom: 16px; }
+.story-text p:last-child { margin-bottom: 0; }
+.story-visual { background: var(--primary-gradient); border-radius: var(--radius-lg); padding: 48px 36px; color: #fff; display: flex; flex-direction: column; gap: 24px; }
+.story-stat { display: flex; align-items: center; gap: 20px; }
+.story-stat-num { font-size: 2.6rem; font-weight: 900; line-height: 1; white-space: nowrap; }
+.story-stat-lbl { font-size: .9rem; opacity: .85; line-height: 1.45; }
+.story-stat-div { height: 1px; background: rgba(255,255,255,.2); }
+
+/* Metrics */
+.milestones-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; max-width: 860px; margin: 0 auto; }
+.milestone-card { background: #fff; border: 1.5px solid var(--border); border-radius: var(--radius-lg); padding: 28px 24px; display: flex; gap: 18px; align-items: flex-start; transition: all .3s; }
+.milestone-card:hover { box-shadow: var(--shadow-md); border-color: var(--primary-light); transform: translateY(-3px); }
+.milestone-icon { font-size: 2rem; flex-shrink: 0; }
+.milestone-body {}
+.milestone-year { font-size: .72rem; font-weight: 700; text-transform: uppercase; letter-spacing: .1em; color: var(--primary); margin-bottom: 4px; }
+.milestone-title { font-size: 1rem; font-weight: 700; color: var(--text-dark); margin-bottom: 6px; }
+.milestone-desc { font-size: .855rem; color: var(--text-muted); line-height: 1.6; }
+
+/* Metrics band (reuse existing .metrics-band for numbers) */
+.wu-metrics-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; margin-bottom: 56px; }
+.wu-metric-card { background: #fff; border: 1.5px solid var(--border); border-radius: var(--radius-lg); padding: 28px 20px; text-align: center; transition: all .3s; }
+.wu-metric-card:hover { box-shadow: var(--shadow-md); border-color: var(--primary-light); transform: translateY(-3px); }
+.wu-metric-num { font-size: 2.4rem; font-weight: 900; background: var(--primary-gradient); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; display: block; line-height: 1; margin-bottom: 8px; }
+.wu-metric-lbl { font-size: .85rem; font-weight: 600; color: var(--text-dark); margin-bottom: 4px; }
+.wu-metric-sub { font-size: .78rem; color: var(--text-muted); line-height: 1.45; }
+
+/* Trainers */
+.trainers-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+.trainer-profile { background: #fff; border: 1.5px solid var(--border); border-radius: var(--radius-lg); padding: 28px; text-align: center; transition: all .3s; }
+.trainer-profile:hover { box-shadow: var(--shadow-md); border-color: var(--primary-light); transform: translateY(-4px); }
+.trainer-profile-avatar { width: 80px; height: 80px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 1.6rem; font-weight: 900; color: #fff; margin: 0 auto 16px; }
+.trainer-profile-name { font-size: 1.05rem; font-weight: 800; color: var(--text-dark); margin-bottom: 4px; }
+.trainer-profile-title { font-size: .82rem; color: var(--text-muted); margin-bottom: 14px; }
+.trainer-profile-bio { font-size: .855rem; color: var(--text-body); line-height: 1.65; margin-bottom: 16px; text-align: left; }
+.trainer-profile-creds { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; }
+.trainer-profile-exp { display: flex; justify-content: center; gap: 20px; padding: 12px 0; border-top: 1px solid var(--border); margin-top: 4px; }
+.trainer-exp-item { text-align: center; }
+.trainer-exp-num { display: block; font-size: 1.2rem; font-weight: 800; color: var(--text-dark); }
+.trainer-exp-lbl { font-size: .72rem; color: var(--text-muted); }
+
+/* Clients */
+.clients-intro { max-width: 640px; margin: 0 auto 48px; text-align: center; }
+.clients-intro p { font-size: 1rem; color: var(--text-muted); line-height: 1.7; }
+.clients-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-bottom: 48px; }
+.client-card { background: #fff; border: 1.5px solid var(--border); border-radius: var(--radius); padding: 24px 16px; text-align: center; transition: all .25s; display: flex; flex-direction: column; align-items: center; gap: 10px; }
+.client-card:hover { box-shadow: var(--shadow-md); border-color: var(--primary-light); transform: translateY(-3px); }
+.client-logo-placeholder { width: 56px; height: 56px; border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 1.4rem; }
+.client-name { font-size: .85rem; font-weight: 700; color: var(--text-dark); }
+.client-industry { font-size: .75rem; color: var(--text-muted); }
+.clients-sectors { display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; margin-top: 8px; }
+.sector-pill { font-size: .8rem; font-weight: 600; padding: 6px 16px; background: var(--bg-section); border: 1.5px solid var(--border); border-radius: 100px; color: var(--text-body); }
+
+/* Case Studies */
+.case-studies-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 28px; }
+.case-study-card { background: #fff; border: 1.5px solid var(--border); border-radius: var(--radius-lg); overflow: hidden; transition: all .3s; }
+.case-study-card:hover { box-shadow: var(--shadow-lg); border-color: transparent; transform: translateY(-4px); }
+.cs-header { padding: 24px 28px; color: #fff; }
+.cs-tag { display: inline-block; background: rgba(255,255,255,.2); border: 1px solid rgba(255,255,255,.3); font-size: .7rem; font-weight: 700; text-transform: uppercase; letter-spacing: .08em; padding: 3px 10px; border-radius: 100px; margin-bottom: 10px; }
+.cs-title { font-size: 1.1rem; font-weight: 800; color: #fff; margin-bottom: 4px; }
+.cs-client { font-size: .82rem; color: rgba(255,255,255,.75); }
+.cs-body { padding: 24px 28px; }
+.cs-challenge { font-size: .85rem; color: var(--text-muted); line-height: 1.65; margin-bottom: 16px; }
+.cs-results { display: flex; flex-direction: column; gap: 8px; margin-bottom: 20px; }
+.cs-result { display: flex; align-items: flex-start; gap: 10px; font-size: .855rem; color: var(--text-body); line-height: 1.45; }
+.cs-result-check { color: var(--success); font-weight: 700; flex-shrink: 0; }
+.cs-stats { display: flex; gap: 20px; padding-top: 16px; border-top: 1px solid var(--border); flex-wrap: wrap; }
+.cs-stat { text-align: center; }
+.cs-stat-num { display: block; font-size: 1.4rem; font-weight: 900; color: var(--text-dark); line-height: 1; }
+.cs-stat-lbl { font-size: .72rem; color: var(--text-muted); }
+
+/* CTA band */
+.wu-cta-band { background: var(--primary-gradient); padding: 80px 0; text-align: center; color: #fff; }
+.wu-cta-band h2 { font-size: 2rem; font-weight: 800; margin-bottom: 12px; }
+.wu-cta-band p { font-size: 1.05rem; opacity: .85; max-width: 520px; margin: 0 auto 36px; line-height: 1.65; }
+.wu-cta-btns { display: flex; justify-content: center; gap: 16px; flex-wrap: wrap; }
+
+@media (max-width: 1024px) {
+  .wu-metrics-row { grid-template-columns: repeat(2, 1fr); }
+  .trainers-grid { grid-template-columns: repeat(2, 1fr); }
+  .clients-grid { grid-template-columns: repeat(3, 1fr); }
+}
+@media (max-width: 768px) {
+  .story-grid { grid-template-columns: 1fr; }
+  .milestones-grid { grid-template-columns: 1fr; }
+  .wu-metrics-row { grid-template-columns: repeat(2, 1fr); }
+  .trainers-grid { grid-template-columns: 1fr; }
+  .clients-grid { grid-template-columns: repeat(2, 1fr); }
+  .case-studies-grid { grid-template-columns: 1fr; }
+}
+@media (max-width: 480px) {
+  .clients-grid { grid-template-columns: repeat(2, 1fr); }
+  .wu-metrics-row { grid-template-columns: 1fr 1fr; }
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="nav">
+  <div class="container nav-inner">
+    <a href="index.html" class="nav-logo">
+      <span class="logo-icon">🎓</span>
+      <span class="logo-text">The Learning Deck</span>
+    </a>
+    <div class="nav-links">
+      <div class="nav-item" id="nav-our-courses">
+        <button class="nav-item-trigger">Our Courses <span class="nav-item-arrow">&#9662;</span></button>
+        <div class="nav-item-dropdown">
+          <div class="has-flyout">
+            <a href="b2b.html" class="nav-dropdown-link nav-dropdown-link--parent">
+              <span class="nav-dropdown-link-icon">&#127970;</span> Skills for Business <span class="flyout-arrow">&#9658;</span>
+            </a>
+            <div class="nav-flyout">
+              <span class="nav-flyout-header">7 Programs</span>
+              <a href="b2b-course-leadership.html" class="nav-dropdown-link"><span class="nav-dropdown-link-icon">&#128084;</span> Leadership &amp; Change Management</a>
+              <a href="b2b-course-agile.html" class="nav-dropdown-link"><span class="nav-dropdown-link-icon">&#9889;</span> Agile Transformation</a>
+              <a href="b2b-course-data.html" class="nav-dropdown-link"><span class="nav-dropdown-link-icon">&#128200;</span> Corporate Data Strategy &amp; BI</a>
+              <a href="b2b-course-digital.html" class="nav-dropdown-link"><span class="nav-dropdown-link-icon">&#128260;</span> Digital Transformation Strategy</a>
+              <a href="b2b-course-ai-business.html" class="nav-dropdown-link"><span class="nav-dropdown-link-icon">&#129504;</span> AI Integration in Business</a>
+              <a href="b2b.html" class="nav-dropdown-link"><span class="nav-dropdown-link-icon">&#128203;</span> Project Management for Teams</a>
+              <a href="b2b.html" class="nav-dropdown-link"><span class="nav-dropdown-link-icon">&#127760;</span> Corporate Communication &amp; Influence</a>
+            </div>
+          </div>
+          <div class="has-flyout">
+            <a href="b2c.html" class="nav-dropdown-link nav-dropdown-link--parent">
+              <span class="nav-dropdown-link-icon">&#127891;</span> Skills for Individuals <span class="flyout-arrow">&#9658;</span>
+            </a>
+            <div class="nav-flyout">
+              <span class="nav-flyout-header">8 Programs</span>
+              <a href="course-pmp.html" class="nav-dropdown-link"><span class="nav-dropdown-link-icon">&#128202;</span> PMP &mdash; Project Management Professional</a>
+              <a href="course-prince2.html" class="nav-dropdown-link"><span class="nav-dropdown-link-icon">&#128203;</span> PRINCE2 Foundation &amp; Practitioner</a>
+              <a href="course-ba.html" class="nav-dropdown-link"><span class="nav-dropdown-link-icon">&#128269;</span> Certified Business Analyst</a>
+              <a href="course-ai-prompting.html" class="nav-dropdown-link"><span class="nav-dropdown-link-icon">&#129302;</span> AI Prompting &amp; Automation</a>
+              <a href="course-smm.html" class="nav-dropdown-link"><span class="nav-dropdown-link-icon">&#128241;</span> Social Media Marketing</a>
+              <a href="b2c.html" class="nav-dropdown-link"><span class="nav-dropdown-link-icon">&#9889;</span> Scrum Master Certification</a>
+              <a href="b2c.html" class="nav-dropdown-link"><span class="nav-dropdown-link-icon">&#127919;</span> Change Management Professional</a>
+              <a href="b2c.html" class="nav-dropdown-link"><span class="nav-dropdown-link-icon">&#128200;</span> Digital Marketing Strategy</a>
+            </div>
+          </div>
+          <div class="nav-dropdown-divider"></div>
+          <a href="tailor-course.html" class="nav-dropdown-link"><span class="nav-dropdown-link-icon">&#9986;</span> Tailor a Course</a>
+        </div>
+      </div>
+      <a href="why-us.html" class="nav-link">Why Us?</a>
+      <div class="nav-item" id="nav-resources">
+        <button class="nav-item-trigger">Resources <span class="nav-item-arrow">&#9662;</span></button>
+        <div class="nav-item-dropdown">
+          <a href="#" class="nav-dropdown-link"><span class="nav-dropdown-link-icon">&#128214;</span> Customer Stories</a>
+          <a href="#" class="nav-dropdown-link"><span class="nav-dropdown-link-icon">&#128196;</span> Course Templates</a>
+          <a href="#" class="nav-dropdown-link"><span class="nav-dropdown-link-icon">&#10067;</span> Help Center</a>
+          <a href="#" class="nav-dropdown-link"><span class="nav-dropdown-link-icon">&#128218;</span> Knowledge Hub</a>
+          <div class="nav-dropdown-divider"></div>
+          <a href="faq.html" class="nav-dropdown-link"><span class="nav-dropdown-link-icon">&#128172;</span> FAQ</a>
+        </div>
+      </div>
+      <a href="pricing.html" class="nav-link">Pricing</a>
+    </div>
+    <div class="nav-actions">
+      <div class="lang-wrap">
+        <button class="btn-ghost" style="font-size:.88rem;padding:8px 14px">🌐 EN ▾</button>
+        <div class="lang-dropdown">
+          <button>🇬🇧 English</button>
+          <button>🇷🇺 Русский</button>
+          <button>🇲🇳 Монгол</button>
+        </div>
+      </div>
+      <a href="cart.html" class="nav-cart" title="Cart">
+        🛒
+        <span class="cart-count">0</span>
+      </a>
+      <a href="book-a-demo.html" class="btn-primary" style="font-size:.88rem;padding:8px 14px">Book a Demo</a>
+    </div>
+  </div>
+</nav>
+
+<!-- PAGE HEADER -->
+<div class="page-header dark">
+  <div class="container page-header-inner">
+    <div class="page-header-breadcrumb">
+      <a href="index.html">Home</a>
+      <span>›</span>
+      <span>Why Us</span>
+    </div>
+    <h1>Why The Learning Deck?</h1>
+    <p>A decade of training professionals across 6 global cities. Here's what makes us different.</p>
+  </div>
+</div>
+
+<!-- QUICK ANCHOR LINKS -->
+<div style="background:#fff;border-bottom:1px solid var(--border);position:sticky;top:68px;z-index:90;">
+  <div class="container" style="display:flex;gap:0;overflow-x:auto;-webkit-overflow-scrolling:touch;">
+    <a href="#story" style="flex-shrink:0;padding:14px 20px;font-size:.85rem;font-weight:600;color:var(--text-muted);border-bottom:2px solid transparent;transition:all .2s;white-space:nowrap;">📖 Our Story</a>
+    <a href="#metrics" style="flex-shrink:0;padding:14px 20px;font-size:.85rem;font-weight:600;color:var(--text-muted);border-bottom:2px solid transparent;transition:all .2s;white-space:nowrap;">📊 Key Metrics</a>
+    <a href="#trainers" style="flex-shrink:0;padding:14px 20px;font-size:.85rem;font-weight:600;color:var(--text-muted);border-bottom:2px solid transparent;transition:all .2s;white-space:nowrap;">🎓 Expert Trainers</a>
+    <a href="#clients" style="flex-shrink:0;padding:14px 20px;font-size:.85rem;font-weight:600;color:var(--text-muted);border-bottom:2px solid transparent;transition:all .2s;white-space:nowrap;">🏢 Corporate Clients</a>
+    <a href="#case-studies" style="flex-shrink:0;padding:14px 20px;font-size:.85rem;font-weight:600;color:var(--text-muted);border-bottom:2px solid transparent;transition:all .2s;white-space:nowrap;">📁 Case Studies</a>
+  </div>
+</div>
+
+<!-- ① OUR STORY / MISSION -->
+<section class="wu-section" id="story">
+  <div class="container">
+    <div class="story-grid">
+      <div class="story-text anim anim-1">
+        <span class="section-tag">Our Story</span>
+        <h2>Born from a Gap. Built for Professionals.</h2>
+        <p>The Learning Deck was founded in 2014 when our founders — seasoned project managers and business analysts — kept seeing the same problem: ambitious professionals struggled to access high-quality, internationally recognized training in their own region and language.</p>
+        <p>Starting with a single PMP bootcamp in Ulan Bator, we quickly grew across Central Asia, Russia, and Southeast Asia. Today we operate in 6 global cities and have trained over 5,000 professionals from 40+ countries.</p>
+        <p>Our mission is simple: <strong>make world-class professional certification training accessible — in your language, your city, and your schedule.</strong></p>
+        <div style="margin-top:28px;display:flex;gap:12px;flex-wrap:wrap;">
+          <a href="b2c.html" class="btn-primary">Browse Courses →</a>
+          <a href="b2b.html" class="btn-outline">For Business</a>
+        </div>
+      </div>
+      <div class="story-visual anim anim-2">
+        <div class="story-stat">
+          <div class="story-stat-num">2014</div>
+          <div class="story-stat-lbl">Founded in Ulan Bator with one course and a mission to close the certification gap</div>
+        </div>
+        <div class="story-stat-div"></div>
+        <div class="story-stat">
+          <div class="story-stat-num">6</div>
+          <div class="story-stat-lbl">Global cities — London · Dubai · Singapore · Bangkok · Ulan Bator · Moscow</div>
+        </div>
+        <div class="story-stat-div"></div>
+        <div class="story-stat">
+          <div class="story-stat-num">3</div>
+          <div class="story-stat-lbl">Languages — full instruction and materials in English, Russian &amp; Mongolian</div>
+        </div>
+        <div class="story-stat-div"></div>
+        <div class="story-stat">
+          <div class="story-stat-num">10+</div>
+          <div class="story-stat-lbl">Years delivering globally recognized certifications to professionals worldwide</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ② KEY METRICS / MILESTONES -->
+<section class="wu-section" id="metrics">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-tag">Key Metrics</span>
+      <h2>Numbers That Speak for Themselves</h2>
+      <p>A decade of results — measured in graduates, ratings, and outcomes.</p>
+    </div>
+
+    <div class="wu-metrics-row">
+      <div class="wu-metric-card anim anim-1">
+        <span class="wu-metric-num">5,000+</span>
+        <div class="wu-metric-lbl">Professionals Trained</div>
+        <div class="wu-metric-sub">Across 40+ countries and 6 global delivery cities</div>
+      </div>
+      <div class="wu-metric-card anim anim-2">
+        <span class="wu-metric-num">92%</span>
+        <div class="wu-metric-lbl">Completion Rate</div>
+        <div class="wu-metric-sub">Industry average is 68% — our structured approach keeps learners engaged</div>
+      </div>
+      <div class="wu-metric-card anim anim-3">
+        <span class="wu-metric-num">4.8★</span>
+        <div class="wu-metric-lbl">Average Course Rating</div>
+        <div class="wu-metric-sub">Based on 2,400+ verified post-course reviews</div>
+      </div>
+      <div class="wu-metric-card anim anim-4">
+        <span class="wu-metric-num">500+</span>
+        <div class="wu-metric-lbl">Corporate Clients</div>
+        <div class="wu-metric-sub">From SMEs to Fortune 500 companies across energy, finance, and tech</div>
+      </div>
+    </div>
+
+    <div class="section-header" style="margin-bottom:32px">
+      <span class="section-tag">Milestones</span>
+      <h2>Our Journey</h2>
+    </div>
+
+    <div class="milestones-grid">
+      <div class="milestone-card anim anim-1">
+        <div class="milestone-icon">🚀</div>
+        <div class="milestone-body">
+          <div class="milestone-year">2014 — Founded</div>
+          <div class="milestone-title">First PMP Bootcamp in Ulan Bator</div>
+          <div class="milestone-desc">Launched with 12 students and a single instructor. 100% pass rate on the PMI exam in the first cohort.</div>
+        </div>
+      </div>
+      <div class="milestone-card anim anim-2">
+        <div class="milestone-icon">🌏</div>
+        <div class="milestone-body">
+          <div class="milestone-year">2016 — Expansion</div>
+          <div class="milestone-title">Entered Moscow &amp; Singapore</div>
+          <div class="milestone-desc">Opened operations in two new cities and launched Russian-language course delivery for the first time.</div>
+        </div>
+      </div>
+      <div class="milestone-card anim anim-3">
+        <div class="milestone-icon">💻</div>
+        <div class="milestone-body">
+          <div class="milestone-year">2020 — Digital Pivot</div>
+          <div class="milestone-title">Launched Live Online Delivery</div>
+          <div class="milestone-desc">Within 6 weeks of global lockdowns, our full curriculum was live on Zoom. Zero courses cancelled. 800+ students trained remotely that year.</div>
+        </div>
+      </div>
+      <div class="milestone-card anim anim-4">
+        <div class="milestone-icon">🏢</div>
+        <div class="milestone-body">
+          <div class="milestone-year">2021 — Corporate Growth</div>
+          <div class="milestone-title">Reached 200 Corporate Clients</div>
+          <div class="milestone-desc">Scaled our B2B arm to serve 200 organizations with tailored in-house training programs and volume pricing.</div>
+        </div>
+      </div>
+      <div class="milestone-card anim anim-1">
+        <div class="milestone-icon">🤖</div>
+        <div class="milestone-body">
+          <div class="milestone-year">2023 — New Curriculum</div>
+          <div class="milestone-title">Added AI &amp; Digital Marketing Courses</div>
+          <div class="milestone-desc">Launched AI Prompting &amp; Automation and Social Media Marketing to meet surging demand for emerging skills.</div>
+        </div>
+      </div>
+      <div class="milestone-card anim anim-2">
+        <div class="milestone-icon">🌍</div>
+        <div class="milestone-body">
+          <div class="milestone-year">2024 — Global Reach</div>
+          <div class="milestone-title">Opened London &amp; Dubai Venues</div>
+          <div class="milestone-desc">Expanded to London and Dubai — bringing our in-person experience to two of the world's leading business hubs.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ③ OUR EXPERT TRAINERS -->
+<section class="wu-section" id="trainers">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-tag">Our Expert Trainers</span>
+      <h2>Instructors Who've Done the Work</h2>
+      <p>Every trainer is a working practitioner with at least 10 years of field experience — not career academics.</p>
+    </div>
+
+    <div class="trainers-grid">
+
+      <div class="trainer-profile anim anim-1">
+        <div class="trainer-profile-avatar" style="background:var(--pmp)">JM</div>
+        <div class="trainer-profile-name">James Mitchell</div>
+        <div class="trainer-profile-title">Lead PMP &amp; Agile Trainer · London</div>
+        <div class="trainer-profile-bio">Former Programme Director at HSBC with 18 years managing large-scale transformation projects across the UK, UAE, and Singapore. James holds PMP, PMI-ACP, and Prince2 Practitioner credentials.</div>
+        <div class="trainer-profile-creds">
+          <span class="cred-badge">PMP</span>
+          <span class="cred-badge">PMI-ACP</span>
+          <span class="cred-badge">Prince2 Practitioner</span>
+          <span class="cred-badge">18 yrs exp</span>
+        </div>
+        <div class="trainer-profile-exp">
+          <div class="trainer-exp-item">
+            <span class="trainer-exp-num">800+</span>
+            <span class="trainer-exp-lbl">Students trained</span>
+          </div>
+          <div class="trainer-exp-item">
+            <span class="trainer-exp-num">4.9★</span>
+            <span class="trainer-exp-lbl">Avg rating</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="trainer-profile anim anim-2">
+        <div class="trainer-profile-avatar" style="background:var(--prince2)">NK</div>
+        <div class="trainer-profile-name">Natalia Kuznetsova</div>
+        <div class="trainer-profile-title">Business Analysis &amp; Prince2 Trainer · Moscow</div>
+        <div class="trainer-profile-bio">CBAP-certified Business Analyst with 14 years at major Russian banks and tech firms. Delivers all courses in Russian and English. Known for her real-world case study teaching style.</div>
+        <div class="trainer-profile-creds">
+          <span class="cred-badge">CBAP</span>
+          <span class="cred-badge">Prince2 Practitioner</span>
+          <span class="cred-badge">IIBA Member</span>
+          <span class="cred-badge">14 yrs exp</span>
+        </div>
+        <div class="trainer-profile-exp">
+          <div class="trainer-exp-item">
+            <span class="trainer-exp-num">650+</span>
+            <span class="trainer-exp-lbl">Students trained</span>
+          </div>
+          <div class="trainer-exp-item">
+            <span class="trainer-exp-num">4.8★</span>
+            <span class="trainer-exp-lbl">Avg rating</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="trainer-profile anim anim-3">
+        <div class="trainer-profile-avatar" style="background:var(--ai)">AB</div>
+        <div class="trainer-profile-name">Arjun Bhatt</div>
+        <div class="trainer-profile-title">AI &amp; Digital Marketing Trainer · Singapore</div>
+        <div class="trainer-profile-bio">Former Head of Growth at a Series B SaaS company in Singapore. Arjun specializes in applied AI tools and digital marketing strategy. Meta Blueprint certified with 11 years in performance marketing.</div>
+        <div class="trainer-profile-creds">
+          <span class="cred-badge">Meta Blueprint</span>
+          <span class="cred-badge">Google Analytics Cert</span>
+          <span class="cred-badge">11 yrs exp</span>
+        </div>
+        <div class="trainer-profile-exp">
+          <div class="trainer-exp-item">
+            <span class="trainer-exp-num">520+</span>
+            <span class="trainer-exp-lbl">Students trained</span>
+          </div>
+          <div class="trainer-exp-item">
+            <span class="trainer-exp-num">4.9★</span>
+            <span class="trainer-exp-lbl">Avg rating</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="trainer-profile anim anim-1">
+        <div class="trainer-profile-avatar" style="background:#10B981">DO</div>
+        <div class="trainer-profile-name">Dr. Oyunbaatar Dorj</div>
+        <div class="trainer-profile-title">Project Management &amp; Leadership Trainer · Ulan Bator</div>
+        <div class="trainer-profile-bio">PhD in Organizational Management from the National University of Mongolia. 16 years in executive leadership training for government agencies and mining corporations across Mongolia and China.</div>
+        <div class="trainer-profile-creds">
+          <span class="cred-badge">PhD, Org. Mgmt</span>
+          <span class="cred-badge">PMP</span>
+          <span class="cred-badge">EN / MN / CN</span>
+          <span class="cred-badge">16 yrs exp</span>
+        </div>
+        <div class="trainer-profile-exp">
+          <div class="trainer-exp-item">
+            <span class="trainer-exp-num">700+</span>
+            <span class="trainer-exp-lbl">Students trained</span>
+          </div>
+          <div class="trainer-exp-item">
+            <span class="trainer-exp-num">4.8★</span>
+            <span class="trainer-exp-lbl">Avg rating</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="trainer-profile anim anim-2">
+        <div class="trainer-profile-avatar" style="background:var(--smm)">LA</div>
+        <div class="trainer-profile-name">Layla Al-Rashid</div>
+        <div class="trainer-profile-title">Agile &amp; Digital Transformation Trainer · Dubai</div>
+        <div class="trainer-profile-bio">Agile Coach and SAFe Program Consultant with 13 years scaling agile practices at telecom and banking organizations across the GCC. Certified Scrum Master, Product Owner, and SAFe Agilist.</div>
+        <div class="trainer-profile-creds">
+          <span class="cred-badge">SAFe SPC</span>
+          <span class="cred-badge">CSM</span>
+          <span class="cred-badge">CSPO</span>
+          <span class="cred-badge">13 yrs exp</span>
+        </div>
+        <div class="trainer-profile-exp">
+          <div class="trainer-exp-item">
+            <span class="trainer-exp-num">480+</span>
+            <span class="trainer-exp-lbl">Students trained</span>
+          </div>
+          <div class="trainer-exp-item">
+            <span class="trainer-exp-num">4.9★</span>
+            <span class="trainer-exp-lbl">Avg rating</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="trainer-profile anim anim-3" style="border-style:dashed;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;min-height:320px;">
+        <div style="font-size:2.4rem">🎓</div>
+        <div style="font-size:1rem;font-weight:700;color:var(--text-dark);text-align:center">Are you an expert in your field?</div>
+        <div style="font-size:.855rem;color:var(--text-muted);text-align:center;line-height:1.6;max-width:240px">We work with certified practitioners worldwide. Join our trainer network.</div>
+        <a href="mailto:trainers@thelearningdeck.com" class="btn-outline" style="margin-top:4px">Apply to Train →</a>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ④ CORPORATE CLIENTS -->
+<section class="wu-section" id="clients">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-tag">Corporate Clients</span>
+      <h2>Trusted by 500+ Organizations Worldwide</h2>
+      <p>From fast-growing startups to multinational enterprises — teams across every industry train with The Learning Deck.</p>
+    </div>
+
+    <div class="clients-grid">
+      <div class="client-card anim anim-1">
+        <div class="client-logo-placeholder" style="background:rgba(59,130,246,.1)">🏦</div>
+        <div class="client-name">Golomt Bank</div>
+        <div class="client-industry">Financial Services · Mongolia</div>
+      </div>
+      <div class="client-card anim anim-2">
+        <div class="client-logo-placeholder" style="background:rgba(139,92,246,.1)">⚡</div>
+        <div class="client-name">Energy Resources LLC</div>
+        <div class="client-industry">Mining &amp; Energy · Mongolia</div>
+      </div>
+      <div class="client-card anim anim-3">
+        <div class="client-logo-placeholder" style="background:rgba(20,184,166,.1)">🌐</div>
+        <div class="client-name">Mobicom Corporation</div>
+        <div class="client-industry">Telecom · Mongolia</div>
+      </div>
+      <div class="client-card anim anim-4">
+        <div class="client-logo-placeholder" style="background:rgba(249,115,22,.1)">🏗️</div>
+        <div class="client-name">MCS Group</div>
+        <div class="client-industry">Construction &amp; Real Estate</div>
+      </div>
+      <div class="client-card anim anim-1">
+        <div class="client-logo-placeholder" style="background:rgba(236,72,153,.1)">🛒</div>
+        <div class="client-name">Nomin Holdings</div>
+        <div class="client-industry">Retail · Mongolia</div>
+      </div>
+      <div class="client-card anim anim-2">
+        <div class="client-logo-placeholder" style="background:rgba(79,70,229,.1)">✈️</div>
+        <div class="client-name">MIAT Airlines</div>
+        <div class="client-industry">Aviation · Mongolia</div>
+      </div>
+      <div class="client-card anim anim-3">
+        <div class="client-logo-placeholder" style="background:rgba(16,185,129,.1)">💊</div>
+        <div class="client-name">Monos Group</div>
+        <div class="client-industry">Healthcare &amp; Pharma</div>
+      </div>
+      <div class="client-card anim anim-4">
+        <div class="client-logo-placeholder" style="background:rgba(245,158,11,.1)">🏛️</div>
+        <div class="client-name">Government of Mongolia</div>
+        <div class="client-industry">Public Sector</div>
+      </div>
+    </div>
+
+    <div style="text-align:center;margin-bottom:36px">
+      <p style="font-size:.9rem;color:var(--text-muted);margin-bottom:16px">Industries we serve:</p>
+      <div class="clients-sectors">
+        <span class="sector-pill">🏦 Financial Services</span>
+        <span class="sector-pill">⚡ Energy &amp; Mining</span>
+        <span class="sector-pill">🌐 Telecom</span>
+        <span class="sector-pill">🏗️ Construction</span>
+        <span class="sector-pill">🛒 Retail</span>
+        <span class="sector-pill">✈️ Aviation</span>
+        <span class="sector-pill">💊 Healthcare</span>
+        <span class="sector-pill">🏛️ Government</span>
+        <span class="sector-pill">💻 Technology</span>
+        <span class="sector-pill">📦 Logistics</span>
+      </div>
+    </div>
+
+    <div style="background:var(--primary-gradient);border-radius:var(--radius-lg);padding:36px 40px;display:grid;grid-template-columns:1fr auto;gap:32px;align-items:center;color:#fff;">
+      <div>
+        <div style="font-size:1.15rem;font-weight:800;margin-bottom:8px">Train Your Team Next</div>
+        <div style="font-size:.9rem;opacity:.85;line-height:1.6">Get a custom quote for your organization. Volume discounts from 5 seats. We can deliver on-site or online.</div>
+      </div>
+      <div style="display:flex;gap:12px;flex-wrap:wrap;flex-shrink:0;">
+        <a href="b2b.html" class="btn-white">Request a Quote →</a>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ⑤ CLIENT CASE STUDIES -->
+<section class="wu-section" id="case-studies">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-tag">Client Case Studies</span>
+      <h2>Real Results from Real Organizations</h2>
+      <p>How leading companies transformed their teams with The Learning Deck.</p>
+    </div>
+
+    <div class="case-studies-grid">
+
+      <div class="case-study-card anim anim-1">
+        <div class="cs-header" style="background:linear-gradient(135deg,#1E3A5F,#2563EB)">
+          <span class="cs-tag">Financial Services</span>
+          <div class="cs-title">Agile Transformation at Scale</div>
+          <div class="cs-client">Golomt Bank — 120 employees trained</div>
+        </div>
+        <div class="cs-body">
+          <div class="cs-challenge"><strong>Challenge:</strong> Golomt Bank needed to modernize its IT and project delivery teams across 5 departments. Legacy waterfall processes were causing 3–6 month delays in product releases.</div>
+          <div class="cs-results">
+            <div class="cs-result"><span class="cs-result-check">✓</span> Delivered a 3-day Agile Transformation program for 120 staff across IT, Operations, and Product teams</div>
+            <div class="cs-result"><span class="cs-result-check">✓</span> Trained in Mongolian — no translation overhead, maximum comprehension</div>
+            <div class="cs-result"><span class="cs-result-check">✓</span> Customized case studies drawn from Mongolian banking context</div>
+          </div>
+          <div class="cs-stats">
+            <div class="cs-stat"><span class="cs-stat-num">40%</span><span class="cs-stat-lbl">Faster releases</span></div>
+            <div class="cs-stat"><span class="cs-stat-num">120</span><span class="cs-stat-lbl">Staff trained</span></div>
+            <div class="cs-stat"><span class="cs-stat-num">4.9★</span><span class="cs-stat-lbl">Satisfaction score</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="case-study-card anim anim-2">
+        <div class="cs-header" style="background:linear-gradient(135deg,#713F12,#D97706)">
+          <span class="cs-tag">Mining &amp; Energy</span>
+          <div class="cs-title">PMP Certification Drive</div>
+          <div class="cs-client">Energy Resources LLC — 45 project managers certified</div>
+        </div>
+        <div class="cs-body">
+          <div class="cs-challenge"><strong>Challenge:</strong> Energy Resources LLC required PMP-certified project managers for their Gobi Desert expansion. Sending staff abroad was costly and disruptive.</div>
+          <div class="cs-results">
+            <div class="cs-result"><span class="cs-result-check">✓</span> On-site 5-day PMP bootcamp delivered at company HQ in Ulan Bator</div>
+            <div class="cs-result"><span class="cs-result-check">✓</span> Tailored to mining project contexts — procurement, risk, and stakeholder management</div>
+            <div class="cs-result"><span class="cs-result-check">✓</span> Zero days lost to travel for any participant</div>
+          </div>
+          <div class="cs-stats">
+            <div class="cs-stat"><span class="cs-stat-num">89%</span><span class="cs-stat-lbl">First-attempt pass rate</span></div>
+            <div class="cs-stat"><span class="cs-stat-num">45</span><span class="cs-stat-lbl">Managers certified</span></div>
+            <div class="cs-stat"><span class="cs-stat-num">60%</span><span class="cs-stat-lbl">Cost vs. abroad</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="case-study-card anim anim-3">
+        <div class="cs-header" style="background:linear-gradient(135deg,#1E293B,#4F46E5)">
+          <span class="cs-tag">Technology</span>
+          <div class="cs-title">AI Skills Rollout for 200 Employees</div>
+          <div class="cs-client">Regional Tech Firm — Dubai</div>
+        </div>
+        <div class="cs-body">
+          <div class="cs-challenge"><strong>Challenge:</strong> A Dubai-based tech firm needed to upskill 200 non-technical staff in AI tools within a single quarter to support their new internal AI strategy.</div>
+          <div class="cs-results">
+            <div class="cs-result"><span class="cs-result-check">✓</span> 8 cohorts of 25 students — online delivery across 6 weeks</div>
+            <div class="cs-result"><span class="cs-result-check">✓</span> Customized use-cases for their specific industry (logistics SaaS)</div>
+            <div class="cs-result"><span class="cs-result-check">✓</span> Each graduate received a certificate and a personal AI workflow toolkit</div>
+          </div>
+          <div class="cs-stats">
+            <div class="cs-stat"><span class="cs-stat-num">200</span><span class="cs-stat-lbl">Staff trained</span></div>
+            <div class="cs-stat"><span class="cs-stat-num">6 wks</span><span class="cs-stat-lbl">Total delivery</span></div>
+            <div class="cs-stat"><span class="cs-stat-num">4.8★</span><span class="cs-stat-lbl">Satisfaction score</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="case-study-card anim anim-4">
+        <div class="cs-header" style="background:linear-gradient(135deg,#064E3B,#059669)">
+          <span class="cs-tag">Government</span>
+          <div class="cs-title">Leadership Development Program</div>
+          <div class="cs-client">Government of Mongolia — 80 senior officials</div>
+        </div>
+        <div class="cs-body">
+          <div class="cs-challenge"><strong>Challenge:</strong> The Mongolian government required a leadership and change management program for 80 mid-to-senior civil servants ahead of a major public sector restructuring.</div>
+          <div class="cs-results">
+            <div class="cs-result"><span class="cs-result-check">✓</span> 2-day Leadership &amp; Change Management program, delivered in Mongolian</div>
+            <div class="cs-result"><span class="cs-result-check">✓</span> Adapted content for public sector dynamics and governance frameworks</div>
+            <div class="cs-result"><span class="cs-result-check">✓</span> Included post-program coaching sessions for department heads</div>
+          </div>
+          <div class="cs-stats">
+            <div class="cs-stat"><span class="cs-stat-num">80</span><span class="cs-stat-lbl">Officials trained</span></div>
+            <div class="cs-stat"><span class="cs-stat-num">2 Days</span><span class="cs-stat-lbl">Intensive delivery</span></div>
+            <div class="cs-stat"><span class="cs-stat-num">5.0★</span><span class="cs-stat-lbl">Client satisfaction</span></div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="wu-cta-band">
+  <div class="container">
+    <h2>Ready to Join 5,000+ Professionals?</h2>
+    <p>Browse our courses, pick your date, and book your seat today. Full refund if you cancel 7+ days before.</p>
+    <div class="wu-cta-btns">
+      <a href="b2c.html" class="btn-white">Browse Individual Courses →</a>
+      <a href="b2b.html" class="btn-white-outline">Train My Team →</a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="index.html" class="nav-logo"><span class="logo-icon">🎓</span><span class="logo-text">The Learning Deck</span></a>
+        <p>Master in-demand professional skills. Online &amp; offline training. Globally recognized certificates.</p>
+        <div class="footer-langs">Available in: 🇬🇧 EN &nbsp;|&nbsp; 🇷🇺 RU &nbsp;|&nbsp; 🇲🇳 MN</div>
+      </div>
+      <div class="footer-links">
+        <h4>Courses</h4>
+        <ul>
+          <li><a href="course-pmp.html">PMP Certification</a></li>
+          <li><a href="course-prince2.html">Prince2</a></li>
+          <li><a href="course-ba.html">Business Analysis</a></li>
+          <li><a href="course-ai-prompting.html">AI Prompting</a></li>
+          <li><a href="course-smm.html">Social Media Marketing</a></li>
+        </ul>
+      </div>
+      <div class="footer-links">
+        <h4>Learn</h4>
+        <ul>
+          <li><a href="b2c.html">For Individuals</a></li>
+          <li><a href="b2b.html">For Business</a></li>
+          <li><a href="pricing.html">Pricing</a></li>
+          <li><a href="cart.html">My Cart</a></li>
+        </ul>
+      </div>
+      <div class="footer-links">
+        <h4>Company</h4>
+        <ul>
+          <li><a href="why-us.html">Why Us</a></li>
+          <li><a href="#">About Us</a></li>
+          <li><a href="#">Contact</a></li>
+          <li><a href="#">Privacy Policy</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">© 2026 The Learning Deck. All rights reserved.</div>
+  </div>
+</footer>
+
+<script src="script.js"></script>
+<script>
+  // On why-us page, keep dropdown closed by default (already handled by initNavDropdowns)
+  document.addEventListener('DOMContentLoaded', function () {
+    var navItem = document.getElementById('nav-why-us');
+    if (navItem) navItem.classList.remove('open');
+  });
+</script>
+</body>
+</html>

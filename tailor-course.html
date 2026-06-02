@@ -1,0 +1,650 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tailor a Course — The Learning Deck</title>
+<link rel="stylesheet" href="styles.css">
+<style>
+/* ── STEPPER ── */
+.tailor-section { background: var(--bg-section); padding: 56px 0 96px; }
+.tailor-wrap { max-width: 860px; margin: 0 auto; }
+
+.stepper { display: flex; align-items: center; justify-content: center; gap: 0; margin-bottom: 52px; }
+.stepper-step { display: flex; flex-direction: column; align-items: center; gap: 6px; position: relative; }
+.stepper-num { width: 38px; height: 38px; border-radius: 50%; border: 2px solid var(--border); background: #fff; display: flex; align-items: center; justify-content: center; font-size: .85rem; font-weight: 700; color: var(--text-muted); transition: all .3s; }
+.stepper-label { font-size: .75rem; font-weight: 600; color: var(--text-muted); white-space: nowrap; transition: color .3s; }
+.stepper-step.active .stepper-num { background: var(--primary-gradient); color: #fff; border-color: transparent; box-shadow: 0 4px 14px rgba(79,70,229,.35); }
+.stepper-step.active .stepper-label { color: var(--primary); }
+.stepper-step.done .stepper-num { background: var(--success); color: #fff; border-color: transparent; }
+.stepper-step.done .stepper-label { color: var(--success); }
+.stepper-line { flex: 1; height: 2px; background: var(--border); margin: 0 10px; margin-bottom: 22px; max-width: 80px; transition: background .3s; }
+.stepper-line.done { background: var(--success); }
+
+/* ── PANEL ── */
+.tailor-panel { display: none; }
+.tailor-panel.active { display: block; animation: fadeUp .3s ease; }
+@keyframes fadeUp { from { opacity:0; transform:translateY(12px); } to { opacity:1; transform:translateY(0); } }
+
+.tailor-panel-header { margin-bottom: 32px; }
+.tailor-panel-header h2 { font-size: 1.5rem; font-weight: 800; color: var(--text-dark); margin-bottom: 6px; }
+.tailor-panel-header p { font-size: .92rem; color: var(--text-muted); }
+
+/* ── COURSE GRID ── */
+.course-category-label { font-size: .72rem; font-weight: 700; text-transform: uppercase; letter-spacing: .1em; color: var(--text-muted); margin: 24px 0 10px; }
+.course-category-label:first-child { margin-top: 0; }
+.course-pick-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.course-pick-card { display: flex; align-items: center; gap: 14px; background: #fff; border: 1.5px solid var(--border); border-radius: var(--radius); padding: 14px 16px; cursor: pointer; transition: all .2s; user-select: none; }
+.course-pick-card:hover { border-color: var(--primary-light); box-shadow: var(--shadow-sm); }
+.course-pick-card.selected { border-color: var(--primary); background: rgba(79,70,229,.04); box-shadow: 0 0 0 3px rgba(79,70,229,.1); }
+.course-pick-icon { font-size: 1.4rem; flex-shrink: 0; width: 36px; text-align: center; }
+.course-pick-info { flex: 1; min-width: 0; }
+.course-pick-name { font-size: .875rem; font-weight: 700; color: var(--text-dark); line-height: 1.3; margin-bottom: 3px; }
+.course-pick-meta { font-size: .75rem; color: var(--text-muted); }
+.course-pick-check { width: 20px; height: 20px; border-radius: 5px; border: 2px solid var(--border); flex-shrink: 0; display: flex; align-items: center; justify-content: center; font-size: .7rem; color: #fff; background: #fff; transition: all .2s; }
+.course-pick-card.selected .course-pick-check { background: var(--primary); border-color: var(--primary); }
+
+/* ── LANGUAGE OPTIONS ── */
+.lang-options { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-bottom: 36px; }
+.pick-option { display: flex; flex-direction: column; align-items: center; gap: 8px; background: #fff; border: 1.5px solid var(--border); border-radius: var(--radius); padding: 22px 16px; cursor: pointer; transition: all .2s; user-select: none; text-align: center; }
+.pick-option:hover { border-color: var(--primary-light); box-shadow: var(--shadow-sm); }
+.pick-option.selected { border-color: var(--primary); background: rgba(79,70,229,.04); box-shadow: 0 0 0 3px rgba(79,70,229,.1); }
+.pick-option-flag { font-size: 1.8rem; }
+.pick-option-label { font-size: .9rem; font-weight: 700; color: var(--text-dark); }
+.pick-option-sub { font-size: .75rem; color: var(--text-muted); }
+
+/* ── LOCATION OPTIONS ── */
+.location-options { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+.location-card { display: flex; flex-direction: column; align-items: center; gap: 6px; background: #fff; border: 1.5px solid var(--border); border-radius: var(--radius); padding: 16px 10px; cursor: pointer; transition: all .2s; text-align: center; user-select: none; }
+.location-card:hover { border-color: var(--primary-light); box-shadow: var(--shadow-sm); }
+.location-card.selected { border-color: var(--primary); background: rgba(79,70,229,.04); box-shadow: 0 0 0 3px rgba(79,70,229,.1); }
+.location-flag { font-size: 1.5rem; }
+.location-name { font-size: .8rem; font-weight: 700; color: var(--text-dark); }
+.location-type { font-size: .7rem; color: var(--text-muted); }
+
+/* ── SUMMARY BOX ── */
+.tailor-summary { background: #fff; border: 1.5px solid var(--border); border-radius: var(--radius); padding: 20px 22px; margin-bottom: 28px; }
+.tailor-summary-title { font-size: .78rem; font-weight: 700; text-transform: uppercase; letter-spacing: .08em; color: var(--text-muted); margin-bottom: 12px; }
+.tailor-summary-row { display: flex; gap: 10px; margin-bottom: 6px; font-size: .875rem; }
+.tailor-summary-row:last-child { margin-bottom: 0; }
+.tailor-summary-key { color: var(--text-muted); flex-shrink: 0; width: 80px; }
+.tailor-summary-val { color: var(--text-dark); font-weight: 600; }
+
+/* ── CONTACT FORM ── */
+.tailor-form { display: flex; flex-direction: column; gap: 14px; }
+.tailor-field { display: flex; flex-direction: column; gap: 5px; }
+.tailor-field label { font-size: .82rem; font-weight: 600; color: var(--text-dark); }
+.tailor-field input { padding: 11px 14px; border: 1.5px solid var(--border); border-radius: 8px; font-size: .9rem; font-family: inherit; color: var(--text-body); background: var(--bg-light); transition: border-color .2s, box-shadow .2s; outline: none; }
+.tailor-field input:focus { border-color: var(--primary); box-shadow: 0 0 0 3px rgba(79,70,229,.12); background: #fff; }
+
+/* ── NAV BUTTONS ── */
+.tailor-nav { display: flex; justify-content: space-between; align-items: center; margin-top: 36px; }
+.tailor-nav-left { display: flex; align-items: center; }
+.btn-back { display: inline-flex; align-items: center; gap: 6px; background: transparent; border: 1.5px solid var(--border); border-radius: 8px; padding: 10px 20px; font-size: .9rem; font-weight: 600; color: var(--text-muted); cursor: pointer; transition: all .2s; font-family: inherit; }
+.btn-back:hover { border-color: var(--primary-light); color: var(--primary); }
+.tailor-error { font-size: .82rem; color: var(--danger); margin-top: 8px; display: none; }
+
+/* ── SUCCESS ── */
+.tailor-success { display: none; text-align: center; padding: 60px 20px; }
+.tailor-success.active { display: block; animation: fadeUp .4s ease; }
+.tailor-success-icon { font-size: 3.5rem; margin-bottom: 16px; }
+.tailor-success h2 { font-size: 1.6rem; font-weight: 800; color: var(--text-dark); margin-bottom: 10px; }
+.tailor-success p { font-size: .95rem; color: var(--text-muted); max-width: 440px; margin: 0 auto 28px; line-height: 1.7; }
+
+@media (max-width: 700px) {
+  .course-pick-grid { grid-template-columns: 1fr; }
+  .lang-options { grid-template-columns: repeat(3, 1fr); }
+  .location-options { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 480px) {
+  .lang-options { grid-template-columns: 1fr; }
+  .stepper-label { display: none; }
+  .stepper-line { max-width: 40px; }
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="nav">
+  <div class="container nav-inner">
+    <a href="index.html" class="nav-logo">
+      <span class="logo-icon">🎓</span>
+      <span class="logo-text">The Learning Deck</span>
+    </a>
+    <div class="nav-links">
+      <div class="nav-item" id="nav-our-courses">
+        <button class="nav-item-trigger">Our Courses <span class="nav-item-arrow">&#9662;</span></button>
+        <div class="nav-item-dropdown">
+          <div class="has-flyout">
+            <a href="b2b.html" class="nav-dropdown-link nav-dropdown-link--parent">
+              <span class="nav-dropdown-link-icon">&#127970;</span> Skills for Business <span class="flyout-arrow">&#9658;</span>
+            </a>
+            <div class="nav-flyout">
+              <span class="nav-flyout-header">7 Programs</span>
+              <a href="b2b-course-leadership.html" class="nav-dropdown-link"><span class="nav-dropdown-link-icon">&#128084;</span> Leadership &amp; Change Management</a>
+              <a href="b2b-course-agile.html" class="nav-dropdown-link"><span class="nav-dropdown-link-icon">&#9889;</span> Agile Transformation</a>
+              <a href="b2b-course-data.html" class="nav-dropdown-link"><span class="nav-dropdown-link-icon">&#128200;</span> Corporate Data Strategy &amp; BI</a>
+              <a href="b2b-course-digital.html" class="nav-dropdown-link"><span class="nav-dropdown-link-icon">&#128260;</span> Digital Transformation Strategy</a>
+              <a href="b2b-course-ai-business.html" class="nav-dropdown-link"><span class="nav-dropdown-link-icon">&#129504;</span> AI Integration in Business</a>
+              <a href="b2b.html" class="nav-dropdown-link"><span class="nav-dropdown-link-icon">&#128203;</span> Project Management for Teams</a>
+              <a href="b2b.html" class="nav-dropdown-link"><span class="nav-dropdown-link-icon">&#127760;</span> Corporate Communication &amp; Influence</a>
+            </div>
+          </div>
+          <div class="has-flyout">
+            <a href="b2c.html" class="nav-dropdown-link nav-dropdown-link--parent">
+              <span class="nav-dropdown-link-icon">&#127891;</span> Skills for Individuals <span class="flyout-arrow">&#9658;</span>
+            </a>
+            <div class="nav-flyout">
+              <span class="nav-flyout-header">8 Programs</span>
+              <a href="course-pmp.html" class="nav-dropdown-link"><span class="nav-dropdown-link-icon">&#128202;</span> PMP &mdash; Project Management Professional</a>
+              <a href="course-prince2.html" class="nav-dropdown-link"><span class="nav-dropdown-link-icon">&#128203;</span> PRINCE2 Foundation &amp; Practitioner</a>
+              <a href="course-ba.html" class="nav-dropdown-link"><span class="nav-dropdown-link-icon">&#128269;</span> Certified Business Analyst</a>
+              <a href="course-ai-prompting.html" class="nav-dropdown-link"><span class="nav-dropdown-link-icon">&#129302;</span> AI Prompting &amp; Automation</a>
+              <a href="course-smm.html" class="nav-dropdown-link"><span class="nav-dropdown-link-icon">&#128241;</span> Social Media Marketing</a>
+              <a href="b2c.html" class="nav-dropdown-link"><span class="nav-dropdown-link-icon">&#9889;</span> Scrum Master Certification</a>
+              <a href="b2c.html" class="nav-dropdown-link"><span class="nav-dropdown-link-icon">&#127919;</span> Change Management Professional</a>
+              <a href="b2c.html" class="nav-dropdown-link"><span class="nav-dropdown-link-icon">&#128200;</span> Digital Marketing Strategy</a>
+            </div>
+          </div>
+          <div class="nav-dropdown-divider"></div>
+          <a href="tailor-course.html" class="nav-dropdown-link"><span class="nav-dropdown-link-icon">&#9986;</span> Tailor a Course</a>
+        </div>
+      </div>
+      <a href="why-us.html" class="nav-link">Why Us?</a>
+      <div class="nav-item" id="nav-resources">
+        <button class="nav-item-trigger">Resources <span class="nav-item-arrow">&#9662;</span></button>
+        <div class="nav-item-dropdown">
+          <a href="#" class="nav-dropdown-link"><span class="nav-dropdown-link-icon">&#128214;</span> Customer Stories</a>
+          <a href="#" class="nav-dropdown-link"><span class="nav-dropdown-link-icon">&#128196;</span> Course Templates</a>
+          <a href="#" class="nav-dropdown-link"><span class="nav-dropdown-link-icon">&#10067;</span> Help Center</a>
+          <a href="#" class="nav-dropdown-link"><span class="nav-dropdown-link-icon">&#128218;</span> Knowledge Hub</a>
+          <div class="nav-dropdown-divider"></div>
+          <a href="faq.html" class="nav-dropdown-link"><span class="nav-dropdown-link-icon">&#128172;</span> FAQ</a>
+        </div>
+      </div>
+      <a href="pricing.html" class="nav-link">Pricing</a>
+    </div>
+    <div class="nav-actions">
+      <div class="lang-wrap">
+        <button class="btn-ghost" style="font-size:.88rem;padding:8px 14px">🌐 EN ▾</button>
+        <div class="lang-dropdown">
+          <button>🇬🇧 English</button>
+          <button>🇷🇺 Русский</button>
+          <button>🇲🇳 Монгол</button>
+        </div>
+      </div>
+      <a href="cart.html" class="nav-cart" title="Cart">
+        🛒
+        <span class="cart-count">0</span>
+      </a>
+      <a href="book-a-demo.html" class="btn-primary" style="font-size:.88rem;padding:8px 14px">Book a Demo</a>
+    </div>
+  </div>
+</nav>
+
+<!-- PAGE HEADER -->
+<div class="page-header dark">
+  <div class="container page-header-inner">
+    <div class="page-header-breadcrumb">
+      <a href="index.html">Home</a>
+      <span>›</span>
+      <span>Our Courses</span>
+      <span>›</span>
+      <span>Tailor a Course</span>
+    </div>
+    <h1 class="page-header-title">Tailor a Course</h1>
+    <p class="page-header-sub">Pick your courses, preferred language, and location — we'll send you a custom quote.</p>
+  </div>
+</div>
+
+<!-- MAIN -->
+<section class="tailor-section">
+  <div class="container">
+    <div class="tailor-wrap">
+
+      <!-- STEPPER -->
+      <div class="stepper" id="stepper">
+        <div class="stepper-step active" data-step="1">
+          <div class="stepper-num">1</div>
+          <span class="stepper-label">Courses</span>
+        </div>
+        <div class="stepper-line" id="line-1"></div>
+        <div class="stepper-step" data-step="2">
+          <div class="stepper-num">2</div>
+          <span class="stepper-label">Language &amp; Location</span>
+        </div>
+        <div class="stepper-line" id="line-2"></div>
+        <div class="stepper-step" data-step="3">
+          <div class="stepper-num">3</div>
+          <span class="stepper-label">Get Your Quote</span>
+        </div>
+      </div>
+
+      <!-- ── STEP 1: COURSES ── -->
+      <div class="tailor-panel active" id="panel-1">
+        <div class="tailor-panel-header">
+          <h2>Which courses are you interested in?</h2>
+          <p>Select one or more — you can mix business and individual programs.</p>
+        </div>
+
+        <div class="course-category-label">&#127970; Skills for Business</div>
+        <div class="course-pick-grid">
+          <div class="course-pick-card" data-course="Leadership &amp; Change Management">
+            <span class="course-pick-icon">&#128084;</span>
+            <div class="course-pick-info">
+              <div class="course-pick-name">Leadership &amp; Change Management</div>
+              <div class="course-pick-meta">2 days · Corporate</div>
+            </div>
+            <div class="course-pick-check">✓</div>
+          </div>
+          <div class="course-pick-card" data-course="Agile Transformation">
+            <span class="course-pick-icon">&#9889;</span>
+            <div class="course-pick-info">
+              <div class="course-pick-name">Agile Transformation</div>
+              <div class="course-pick-meta">3 days · Corporate</div>
+            </div>
+            <div class="course-pick-check">✓</div>
+          </div>
+          <div class="course-pick-card" data-course="Corporate Data Strategy &amp; BI">
+            <span class="course-pick-icon">&#128200;</span>
+            <div class="course-pick-info">
+              <div class="course-pick-name">Corporate Data Strategy &amp; BI</div>
+              <div class="course-pick-meta">2 days · Corporate</div>
+            </div>
+            <div class="course-pick-check">✓</div>
+          </div>
+          <div class="course-pick-card" data-course="Digital Transformation Strategy">
+            <span class="course-pick-icon">&#128260;</span>
+            <div class="course-pick-info">
+              <div class="course-pick-name">Digital Transformation Strategy</div>
+              <div class="course-pick-meta">2 days · Corporate</div>
+            </div>
+            <div class="course-pick-check">✓</div>
+          </div>
+          <div class="course-pick-card" data-course="AI Integration in Business">
+            <span class="course-pick-icon">&#129504;</span>
+            <div class="course-pick-info">
+              <div class="course-pick-name">AI Integration in Business</div>
+              <div class="course-pick-meta">2 days · Corporate</div>
+            </div>
+            <div class="course-pick-check">✓</div>
+          </div>
+          <div class="course-pick-card" data-course="Project Management for Teams">
+            <span class="course-pick-icon">&#128203;</span>
+            <div class="course-pick-info">
+              <div class="course-pick-name">Project Management for Teams</div>
+              <div class="course-pick-meta">Corporate</div>
+            </div>
+            <div class="course-pick-check">✓</div>
+          </div>
+          <div class="course-pick-card" data-course="Corporate Communication &amp; Influence">
+            <span class="course-pick-icon">&#127760;</span>
+            <div class="course-pick-info">
+              <div class="course-pick-name">Corporate Communication &amp; Influence</div>
+              <div class="course-pick-meta">Corporate</div>
+            </div>
+            <div class="course-pick-check">✓</div>
+          </div>
+        </div>
+
+        <div class="course-category-label">&#127891; Skills for Individuals</div>
+        <div class="course-pick-grid">
+          <div class="course-pick-card" data-course="PMP — Project Management Professional">
+            <span class="course-pick-icon">&#128202;</span>
+            <div class="course-pick-info">
+              <div class="course-pick-name">PMP — Project Management Professional</div>
+              <div class="course-pick-meta">5 days · Certification</div>
+            </div>
+            <div class="course-pick-check">✓</div>
+          </div>
+          <div class="course-pick-card" data-course="PRINCE2 Foundation &amp; Practitioner">
+            <span class="course-pick-icon">&#128203;</span>
+            <div class="course-pick-info">
+              <div class="course-pick-name">PRINCE2 Foundation &amp; Practitioner</div>
+              <div class="course-pick-meta">5 days · Certification</div>
+            </div>
+            <div class="course-pick-check">✓</div>
+          </div>
+          <div class="course-pick-card" data-course="Certified Business Analyst">
+            <span class="course-pick-icon">&#128269;</span>
+            <div class="course-pick-info">
+              <div class="course-pick-name">Certified Business Analyst</div>
+              <div class="course-pick-meta">5 days · Certification</div>
+            </div>
+            <div class="course-pick-check">✓</div>
+          </div>
+          <div class="course-pick-card" data-course="AI Prompting &amp; Automation">
+            <span class="course-pick-icon">&#129302;</span>
+            <div class="course-pick-info">
+              <div class="course-pick-name">AI Prompting &amp; Automation</div>
+              <div class="course-pick-meta">3 days · Skills</div>
+            </div>
+            <div class="course-pick-check">✓</div>
+          </div>
+          <div class="course-pick-card" data-course="Social Media Marketing">
+            <span class="course-pick-icon">&#128241;</span>
+            <div class="course-pick-info">
+              <div class="course-pick-name">Social Media Marketing</div>
+              <div class="course-pick-meta">3 days · Skills</div>
+            </div>
+            <div class="course-pick-check">✓</div>
+          </div>
+          <div class="course-pick-card" data-course="Scrum Master Certification">
+            <span class="course-pick-icon">&#9889;</span>
+            <div class="course-pick-info">
+              <div class="course-pick-name">Scrum Master Certification</div>
+              <div class="course-pick-meta">Certification</div>
+            </div>
+            <div class="course-pick-check">✓</div>
+          </div>
+          <div class="course-pick-card" data-course="Change Management Professional">
+            <span class="course-pick-icon">&#127919;</span>
+            <div class="course-pick-info">
+              <div class="course-pick-name">Change Management Professional</div>
+              <div class="course-pick-meta">Certification</div>
+            </div>
+            <div class="course-pick-check">✓</div>
+          </div>
+          <div class="course-pick-card" data-course="Digital Marketing Strategy">
+            <span class="course-pick-icon">&#128200;</span>
+            <div class="course-pick-info">
+              <div class="course-pick-name">Digital Marketing Strategy</div>
+              <div class="course-pick-meta">Skills</div>
+            </div>
+            <div class="course-pick-check">✓</div>
+          </div>
+        </div>
+
+        <div class="tailor-nav">
+          <div class="tailor-nav-left">
+            <span class="tailor-error" id="err-1">Please select at least one course.</span>
+          </div>
+          <button class="btn-primary" onclick="goStep(2)">Next: Language &amp; Location &#8594;</button>
+        </div>
+      </div>
+
+      <!-- ── STEP 2: LANGUAGE & LOCATION ── -->
+      <div class="tailor-panel" id="panel-2">
+        <div class="tailor-panel-header">
+          <h2>Language &amp; Location</h2>
+          <p>Choose how and where you'd like to attend.</p>
+        </div>
+
+        <div style="margin-bottom:8px;font-size:.82rem;font-weight:700;color:var(--text-dark)">Preferred Language</div>
+        <div class="lang-options" id="lang-options">
+          <div class="pick-option" data-lang="English">
+            <span class="pick-option-flag">&#127468;&#127463;</span>
+            <span class="pick-option-label">English</span>
+            <span class="pick-option-sub">EN</span>
+          </div>
+          <div class="pick-option" data-lang="Russian">
+            <span class="pick-option-flag">&#127479;&#127482;</span>
+            <span class="pick-option-label">Russian</span>
+            <span class="pick-option-sub">RU</span>
+          </div>
+          <div class="pick-option" data-lang="Mongolian">
+            <span class="pick-option-flag">&#127474;&#127475;</span>
+            <span class="pick-option-label">Mongolian</span>
+            <span class="pick-option-sub">MN</span>
+          </div>
+        </div>
+        <span class="tailor-error" id="err-lang">Please select a language.</span>
+
+        <div style="margin:28px 0 8px;font-size:.82rem;font-weight:700;color:var(--text-dark)">Preferred Location</div>
+        <div class="location-options" id="location-options">
+          <div class="location-card" data-loc="Online (Live via Zoom / Google Meet)">
+            <span class="location-flag">&#127760;</span>
+            <span class="location-name">Online</span>
+            <span class="location-type">Zoom / Google Meet</span>
+          </div>
+          <div class="location-card" data-loc="London, UK">
+            <span class="location-flag">&#127468;&#127463;</span>
+            <span class="location-name">London</span>
+            <span class="location-type">United Kingdom</span>
+          </div>
+          <div class="location-card" data-loc="Dubai, UAE">
+            <span class="location-flag">&#127462;&#127466;</span>
+            <span class="location-name">Dubai</span>
+            <span class="location-type">UAE</span>
+          </div>
+          <div class="location-card" data-loc="Singapore">
+            <span class="location-flag">&#127480;&#127468;</span>
+            <span class="location-name">Singapore</span>
+            <span class="location-type">Singapore</span>
+          </div>
+          <div class="location-card" data-loc="Bangkok, Thailand">
+            <span class="location-flag">&#127481;&#127469;</span>
+            <span class="location-name">Bangkok</span>
+            <span class="location-type">Thailand</span>
+          </div>
+          <div class="location-card" data-loc="Ulaanbaatar, Mongolia">
+            <span class="location-flag">&#127474;&#127475;</span>
+            <span class="location-name">Ulaanbaatar</span>
+            <span class="location-type">Mongolia</span>
+          </div>
+          <div class="location-card" data-loc="Moscow, Russia">
+            <span class="location-flag">&#127479;&#127482;</span>
+            <span class="location-name">Moscow</span>
+            <span class="location-type">Russia</span>
+          </div>
+        </div>
+        <span class="tailor-error" id="err-loc">Please select a location.</span>
+
+        <div class="tailor-nav">
+          <button class="btn-back" onclick="goStep(1)">&#8592; Back</button>
+          <button class="btn-primary" onclick="goStep(3)">Next: Your Details &#8594;</button>
+        </div>
+      </div>
+
+      <!-- ── STEP 3: CONTACT ── -->
+      <div class="tailor-panel" id="panel-3">
+        <div class="tailor-panel-header">
+          <h2>Your Details</h2>
+          <p>Almost done — leave your contact info and we'll send your custom quote within one business day.</p>
+        </div>
+
+        <!-- Summary -->
+        <div class="tailor-summary">
+          <div class="tailor-summary-title">Your Selection</div>
+          <div class="tailor-summary-row">
+            <span class="tailor-summary-key">Courses</span>
+            <span class="tailor-summary-val" id="sum-courses">—</span>
+          </div>
+          <div class="tailor-summary-row">
+            <span class="tailor-summary-key">Language</span>
+            <span class="tailor-summary-val" id="sum-lang">—</span>
+          </div>
+          <div class="tailor-summary-row">
+            <span class="tailor-summary-key">Location</span>
+            <span class="tailor-summary-val" id="sum-loc">—</span>
+          </div>
+        </div>
+
+        <form class="tailor-form" id="tailor-form" novalidate>
+          <div class="tailor-field">
+            <label for="tc-name">Full Name *</label>
+            <input type="text" id="tc-name" placeholder="e.g. Sarah Johnson" required>
+          </div>
+          <div class="tailor-field">
+            <label for="tc-email">Email Address *</label>
+            <input type="email" id="tc-email" placeholder="you@company.com" required>
+          </div>
+          <div class="tailor-field">
+            <label for="tc-phone">Phone Number *</label>
+            <input type="tel" id="tc-phone" placeholder="+1 555 000 0000" required>
+          </div>
+        </form>
+
+        <div class="tailor-nav">
+          <button class="btn-back" onclick="goStep(2)">&#8592; Back</button>
+          <button class="btn-primary" onclick="submitQuote()">Get My Quote &#8594;</button>
+        </div>
+        <span class="tailor-error" id="err-contact" style="display:block;text-align:right;margin-top:8px"></span>
+      </div>
+
+      <!-- ── SUCCESS ── -->
+      <div class="tailor-success" id="tailor-success">
+        <div class="tailor-success-icon">&#9989;</div>
+        <h2>Quote request sent!</h2>
+        <p>Thanks — a member of our team will review your selection and send a personalised quote to your inbox within one business day.</p>
+        <a href="index.html" class="btn-primary">Back to Home</a>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="index.html" class="nav-logo"><span class="logo-icon">🎓</span><span class="logo-text">The Learning Deck</span></a>
+        <p>Master in-demand professional skills. Online &amp; offline training. Globally recognized certificates.</p>
+        <div class="footer-langs">Available in: 🇬🇧 EN &nbsp;|&nbsp; 🇷🇺 RU &nbsp;|&nbsp; 🇲🇳 MN</div>
+      </div>
+      <div class="footer-links">
+        <h4>Courses</h4>
+        <ul>
+          <li><a href="course-pmp.html">PMP Certification</a></li>
+          <li><a href="course-prince2.html">Prince2</a></li>
+          <li><a href="course-ba.html">Business Analysis</a></li>
+          <li><a href="course-ai-prompting.html">AI Prompting</a></li>
+          <li><a href="course-smm.html">Social Media Marketing</a></li>
+        </ul>
+      </div>
+      <div class="footer-links">
+        <h4>Resources</h4>
+        <ul>
+          <li><a href="faq.html">FAQ</a></li>
+          <li><a href="#">Customer Stories</a></li>
+          <li><a href="#">Course Templates</a></li>
+          <li><a href="#">Help Center</a></li>
+          <li><a href="#">Knowledge Hub</a></li>
+        </ul>
+      </div>
+      <div class="footer-links">
+        <h4>Company</h4>
+        <ul>
+          <li><a href="why-us.html">Why Us</a></li>
+          <li><a href="pricing.html">Pricing</a></li>
+          <li><a href="#">About Us</a></li>
+          <li><a href="#">Contact</a></li>
+          <li><a href="#">Privacy Policy</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">© 2026 The Learning Deck. All rights reserved.</div>
+  </div>
+</footer>
+
+<script src="script.js"></script>
+<script>
+var selectedCourses = [];
+var selectedLang    = '';
+var selectedLoc     = '';
+var currentStep     = 1;
+
+/* ── Course card toggle ── */
+document.querySelectorAll('.course-pick-card').forEach(function(card) {
+  card.addEventListener('click', function() {
+    this.classList.toggle('selected');
+    var name = this.dataset.course;
+    if (this.classList.contains('selected')) {
+      if (selectedCourses.indexOf(name) === -1) selectedCourses.push(name);
+    } else {
+      selectedCourses = selectedCourses.filter(function(c) { return c !== name; });
+    }
+  });
+});
+
+/* ── Language toggle ── */
+document.querySelectorAll('#lang-options .pick-option').forEach(function(opt) {
+  opt.addEventListener('click', function() {
+    document.querySelectorAll('#lang-options .pick-option').forEach(function(o) { o.classList.remove('selected'); });
+    this.classList.add('selected');
+    selectedLang = this.dataset.lang;
+  });
+});
+
+/* ── Location toggle ── */
+document.querySelectorAll('#location-options .location-card').forEach(function(card) {
+  card.addEventListener('click', function() {
+    document.querySelectorAll('#location-options .location-card').forEach(function(c) { c.classList.remove('selected'); });
+    this.classList.add('selected');
+    selectedLoc = this.dataset.loc;
+  });
+});
+
+/* ── Step navigation ── */
+function goStep(n) {
+  // Validate before advancing
+  if (n > currentStep) {
+    if (currentStep === 1) {
+      if (selectedCourses.length === 0) {
+        show('err-1'); return;
+      }
+      hide('err-1');
+    }
+    if (currentStep === 2) {
+      if (!selectedLang)  { show('err-lang'); return; } hide('err-lang');
+      if (!selectedLoc)   { show('err-loc');  return; } hide('err-loc');
+    }
+  }
+
+  document.getElementById('panel-' + currentStep).classList.remove('active');
+  document.getElementById('panel-' + n).classList.add('active');
+
+  // Update stepper
+  document.querySelectorAll('.stepper-step').forEach(function(s) {
+    var sn = parseInt(s.dataset.step);
+    s.classList.remove('active', 'done');
+    if (sn === n)       s.classList.add('active');
+    if (sn < n)         s.classList.add('done');
+  });
+  document.getElementById('line-1').classList.toggle('done', n > 1);
+  document.getElementById('line-2').classList.toggle('done', n > 2);
+
+  currentStep = n;
+
+  // Populate summary when entering step 3
+  if (n === 3) {
+    document.getElementById('sum-courses').textContent = selectedCourses.join(', ') || '—';
+    document.getElementById('sum-lang').textContent    = selectedLang || '—';
+    document.getElementById('sum-loc').textContent     = selectedLoc  || '—';
+  }
+
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+/* ── Submit ── */
+function submitQuote() {
+  var name  = document.getElementById('tc-name').value.trim();
+  var email = document.getElementById('tc-email').value.trim();
+  var phone = document.getElementById('tc-phone').value.trim();
+  var err   = document.getElementById('err-contact');
+
+  if (!name || !email || !phone) {
+    err.textContent = 'Please fill in all required fields.';
+    err.style.display = 'block';
+    return;
+  }
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+    err.textContent = 'Please enter a valid email address.';
+    err.style.display = 'block';
+    return;
+  }
+
+  err.style.display = 'none';
+  document.getElementById('panel-3').classList.remove('active');
+  document.getElementById('stepper').style.display = 'none';
+  document.getElementById('tailor-success').classList.add('active');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function show(id) { document.getElementById(id).style.display = 'block'; }
+function hide(id) { document.getElementById(id).style.display = 'none'; }
+</script>
+</body>
+</html>

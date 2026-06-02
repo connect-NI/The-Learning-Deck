@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Digital Transformation Strategy — The Learning Deck</title>
+<link rel="stylesheet" href="styles.css">
+<style>
+.enquiry-input { width:100%; padding:10px 12px; border:1.5px solid var(--border); border-radius:8px; font-size:.875rem; font-family:inherit; color:var(--text-dark); background:#fff; transition:border-color .2s; outline:none; }
+.enquiry-input:focus { border-color:var(--primary); }
+textarea.enquiry-input { resize:vertical; min-height:80px; }
+select.enquiry-input { appearance:none; background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%2364748B' stroke-width='1.5' fill='none'/%3E%3C/svg%3E"); background-repeat:no-repeat; background-position:right 12px center; padding-right:32px; }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="nav">
+  <div class="container nav-inner">
+    <a href="index.html" class="nav-logo"><span class="logo-icon">🎓</span><span class="logo-text">The Learning Deck</span></a>
+    <div class="nav-links">
+      <div class="nav-item" id="nav-our-courses">
+        <button class="nav-item-trigger">Our Courses <span class="nav-item-arrow">&#9662;</span></button>
+        <div class="nav-item-dropdown">
+          <div class="has-flyout">
+            <a href="b2b.html" class="nav-dropdown-link nav-dropdown-link--parent">
+              <span class="nav-dropdown-link-icon">&#127970;</span> Skills for Business <span class="flyout-arrow">&#9658;</span>
+            </a>
+            <div class="nav-flyout">
+              <span class="nav-flyout-header">7 Programs</span>
+              <a href="b2b-course-leadership.html" class="nav-dropdown-link"><span class="nav-dropdown-link-icon">&#128084;</span> Leadership &amp; Change Management</a>
+              <a href="b2b-course-agile.html" class="nav-dropdown-link"><span class="nav-dropdown-link-icon">&#9889;</span> Agile Transformation</a>
+              <a href="b2b-course-data.html" class="nav-dropdown-link"><span class="nav-dropdown-link-icon">&#128200;</span> Corporate Data Strategy &amp; BI</a>
+              <a href="b2b-course-digital.html" class="nav-dropdown-link"><span class="nav-dropdown-link-icon">&#128260;</span> Digital Transformation Strategy</a>
+              <a href="b2b-course-ai-business.html" class="nav-dropdown-link"><span class="nav-dropdown-link-icon">&#129504;</span> AI Integration in Business</a>
+              <a href="b2b.html" class="nav-dropdown-link"><span class="nav-dropdown-link-icon">&#128203;</span> Project Management for Teams</a>
+              <a href="b2b.html" class="nav-dropdown-link"><span class="nav-dropdown-link-icon">&#127760;</span> Corporate Communication &amp; Influence</a>
+            </div>
+          </div>
+          <div class="has-flyout">
+            <a href="b2c.html" class="nav-dropdown-link nav-dropdown-link--parent">
+              <span class="nav-dropdown-link-icon">&#127891;</span> Skills for Individuals <span class="flyout-arrow">&#9658;</span>
+            </a>
+            <div class="nav-flyout">
+              <span class="nav-flyout-header">8 Programs</span>
+              <a href="course-pmp.html" class="nav-dropdown-link"><span class="nav-dropdown-link-icon">&#128202;</span> PMP &mdash; Project Management Professional</a>
+              <a href="course-prince2.html" class="nav-dropdown-link"><span class="nav-dropdown-link-icon">&#128203;</span> PRINCE2 Foundation &amp; Practitioner</a>
+              <a href="course-ba.html" class="nav-dropdown-link"><span class="nav-dropdown-link-icon">&#128269;</span> Certified Business Analyst</a>
+              <a href="course-ai-prompting.html" class="nav-dropdown-link"><span class="nav-dropdown-link-icon">&#129302;</span> AI Prompting &amp; Automation</a>
+              <a href="course-smm.html" class="nav-dropdown-link"><span class="nav-dropdown-link-icon">&#128241;</span> Social Media Marketing</a>
+              <a href="b2c.html" class="nav-dropdown-link"><span class="nav-dropdown-link-icon">&#9889;</span> Scrum Master Certification</a>
+              <a href="b2c.html" class="nav-dropdown-link"><span class="nav-dropdown-link-icon">&#127919;</span> Change Management Professional</a>
+              <a href="b2c.html" class="nav-dropdown-link"><span class="nav-dropdown-link-icon">&#128200;</span> Digital Marketing Strategy</a>
+            </div>
+          </div>
+          <div class="nav-dropdown-divider"></div>
+          <a href="tailor-course.html" class="nav-dropdown-link"><span class="nav-dropdown-link-icon">&#9986;</span> Tailor a Course</a>
+        </div>
+      </div>
+      <a href="why-us.html" class="nav-link">Why Us?</a>
+      <div class="nav-item" id="nav-resources">
+        <button class="nav-item-trigger">Resources <span class="nav-item-arrow">&#9662;</span></button>
+        <div class="nav-item-dropdown">
+          <a href="#" class="nav-dropdown-link"><span class="nav-dropdown-link-icon">&#128214;</span> Customer Stories</a>
+          <a href="#" class="nav-dropdown-link"><span class="nav-dropdown-link-icon">&#128196;</span> Course Templates</a>
+          <a href="#" class="nav-dropdown-link"><span class="nav-dropdown-link-icon">&#10067;</span> Help Center</a>
+          <a href="#" class="nav-dropdown-link"><span class="nav-dropdown-link-icon">&#128218;</span> Knowledge Hub</a>
+          <div class="nav-dropdown-divider"></div>
+          <a href="faq.html" class="nav-dropdown-link"><span class="nav-dropdown-link-icon">&#128172;</span> FAQ</a>
+        </div>
+      </div>
+      <a href="pricing.html" class="nav-link">Pricing</a>
+    </div>
+    <div class="nav-actions">
+      <div class="lang-wrap">
+        <button class="btn-ghost" style="font-size:.88rem;padding:8px 14px">🌐 EN ▾</button>
+        <div class="lang-dropdown">
+          <button>🇬🇧 English</button>
+          <button>🇷🇺 Русский</button>
+          <button>🇲🇳 Монгол</button>
+        </div>
+      </div>
+      <a href="cart.html" class="nav-cart" title="Cart">🛒<span class="cart-count">0</span></a>
+      <a href="book-a-demo.html" class="btn-primary" style="font-size:.88rem;padding:8px 14px">Book a Demo</a>
+    </div>
+  </div>
+</nav>
+
+<div class="container">
+  <div class="course-layout">
+
+    <!-- MAIN CONTENT -->
+    <div class="course-main">
+
+      <!-- Breadcrumb -->
+      <div style="padding:20px 0 0;font-size:.83rem;color:var(--text-muted)">
+        <a href="index.html" style="color:var(--text-muted)">Home</a> ›
+        <a href="b2b.html" style="color:var(--text-muted)">For Business</a> ›
+        <span style="color:var(--text-dark)">Digital Transformation Strategy</span>
+      </div>
+
+      <!-- Course Hero -->
+      <div class="course-hero" style="background:linear-gradient(135deg,#c2410c,#F97316);margin-top:20px">
+        <div class="course-hero-inner">
+          <span class="course-hero-badge">Digital Strategy</span>
+          <h1 class="course-title">Digital Transformation Strategy</h1>
+          <div class="course-stats-row">
+            <div class="cstat"><span class="cstat-icon">⏱</span> 2 Days</div>
+            <div class="cstat"><span class="cstat-icon">👥</span> C-Suite &amp; Transformation Leads</div>
+            <div class="cstat"><span class="cstat-icon">💻</span> Online &amp; Offline</div>
+            <div class="cstat"><span class="cstat-icon">📜</span> Certificate Included</div>
+            <div class="cstat"><span class="cstat-icon">💬</span> EN / RU / MN</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- About -->
+      <div class="course-intro">
+        <h2>About This Program</h2>
+        <p>Digital transformation is the most consequential strategic challenge facing organizations today — yet most programs fail. This 2-day intensive gives C-suite leaders and transformation program managers the frameworks, tools, and confidence to lead digital change that sticks. From maturity assessment and roadmap design to change enablement, CX redesign, and ROI measurement, participants leave with a clear, actionable transformation strategy tailored to their organization.</p>
+      </div>
+
+      <!-- Curriculum -->
+      <div class="curriculum">
+        <h2>Full Curriculum</h2>
+
+        <div class="curric-block">
+          <button class="curric-header">
+            <span class="curric-num">1</span>
+            <span class="curric-title">Digital Maturity Assessment</span>
+            <span class="curric-arrow">▶</span>
+          </button>
+          <div class="curric-body">
+            <div class="curric-topic">Defining digital transformation — beyond technology, toward business model reinvention</div>
+            <div class="curric-topic">The five dimensions of digital maturity: strategy, culture, people, process, and technology</div>
+            <div class="curric-topic">Industry benchmarking: where does your sector lead and lag, and what does that mean for your strategy</div>
+            <div class="curric-topic">Conducting a digital maturity assessment across your organization — tools and facilitation techniques</div>
+            <div class="curric-topic">Workshop: scoring your own organization on the digital maturity model and identifying priority gaps</div>
+          </div>
+        </div>
+
+        <div class="curric-block">
+          <button class="curric-header">
+            <span class="curric-num">2</span>
+            <span class="curric-title">Building the Transformation Roadmap</span>
+            <span class="curric-arrow">▶</span>
+          </button>
+          <div class="curric-body">
+            <div class="curric-topic">From ambition to action: translating digital vision into a phased, funded roadmap</div>
+            <div class="curric-topic">Initiative prioritization: impact-effort analysis, strategic fit scoring, and portfolio balancing</div>
+            <div class="curric-topic">Sequencing quick wins vs. foundational investments — building momentum without sacrificing long-term capability</div>
+            <div class="curric-topic">Building the business case: structuring the ask for board and investment committee approval</div>
+            <div class="curric-topic">Governance models for transformation programs: steering groups, ownership, and decision rights</div>
+          </div>
+        </div>
+
+        <div class="curric-block">
+          <button class="curric-header">
+            <span class="curric-num">3</span>
+            <span class="curric-title">Technology Stack &amp; Platform Strategy</span>
+            <span class="curric-arrow">▶</span>
+          </button>
+          <div class="curric-body">
+            <div class="curric-topic">Core technology layers: cloud infrastructure, data platform, integration middleware, and application layer</div>
+            <div class="curric-topic">API-first and composable architecture — enabling speed and flexibility at scale</div>
+            <div class="curric-topic">Legacy modernization strategies: lift-and-shift, re-platform, re-architect, and replace</div>
+            <div class="curric-topic">Vendor evaluation and technology partner selection — avoiding lock-in while moving fast</div>
+            <div class="curric-topic">Cybersecurity in transformation: embedding security-by-design from the start</div>
+          </div>
+        </div>
+
+        <div class="curric-block">
+          <button class="curric-header">
+            <span class="curric-num">4</span>
+            <span class="curric-title">Change Enablement &amp; Organizational Readiness</span>
+            <span class="curric-arrow">▶</span>
+          </button>
+          <div class="curric-body">
+            <div class="curric-topic">Why digital transformations fail: the organizational and cultural failure modes</div>
+            <div class="curric-topic">Stakeholder mapping for transformation: identifying sponsors, skeptics, and blockers</div>
+            <div class="curric-topic">Building organizational readiness: workforce skills, mindset shifts, and new ways of working</div>
+            <div class="curric-topic">Communication strategy: crafting the transformation narrative for different audiences</div>
+            <div class="curric-topic">Overcoming resistance: listening, addressing concerns, and creating early adopter networks</div>
+          </div>
+        </div>
+
+        <div class="curric-block">
+          <button class="curric-header">
+            <span class="curric-num">5</span>
+            <span class="curric-title">Customer Experience Redesign for the Digital Era</span>
+            <span class="curric-arrow">▶</span>
+          </button>
+          <div class="curric-body">
+            <div class="curric-topic">Customer journey mapping: understanding the end-to-end experience across digital and physical touchpoints</div>
+            <div class="curric-topic">Identifying moments that matter — where digital can transform customer outcomes, not just digitize process</div>
+            <div class="curric-topic">Design thinking methodology: problem framing, ideation, prototyping, and testing</div>
+            <div class="curric-topic">Omnichannel strategy: integrating digital and physical channels to eliminate friction</div>
+            <div class="curric-topic">Workshop: redesigning one key customer journey using design thinking principles</div>
+          </div>
+        </div>
+
+        <div class="curric-block">
+          <button class="curric-header">
+            <span class="curric-num">6</span>
+            <span class="curric-title">Measuring &amp; Communicating Digital ROI</span>
+            <span class="curric-arrow">▶</span>
+          </button>
+          <div class="curric-body">
+            <div class="curric-topic">The digital value framework: where and how digital transformation creates measurable business value</div>
+            <div class="curric-topic">Designing a transformation scorecard: leading and lagging indicators across people, process, and technology</div>
+            <div class="curric-topic">Quantifying benefits: revenue uplift, cost reduction, risk mitigation, and optionality value</div>
+            <div class="curric-topic">Communicating transformation progress to boards and investors — cadence, format, and framing</div>
+            <div class="curric-topic">90-day transformation sprint plan: your personal commitment to drive change from Monday morning</div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Trainer -->
+      <div class="trainer-card">
+        <h2>Your Trainer</h2>
+        <div class="trainer-inner">
+          <div class="trainer-avatar-placeholder" style="background:linear-gradient(135deg,#c2410c,#F97316)">EW</div>
+          <div class="trainer-info">
+            <div class="trainer-name">Emma Walsh</div>
+            <div class="trainer-title">Digital Transformation Strategy Director</div>
+            <p class="trainer-bio">Emma Walsh is an ex-Accenture Digital Practice Director with 17 years leading transformation programmes at global enterprises in banking, retail, and government. She has personally led or advised on over 25 large-scale digital transformation programs with combined technology investment exceeding $2 billion. Emma is known for her ability to bridge the gap between technology strategy and human change — making complex programs actually land.</p>
+            <div class="trainer-creds">
+              <span class="cred-badge">Ex-Accenture Director</span>
+              <span class="cred-badge">MBA (INSEAD)</span>
+              <span class="cred-badge">Certified Change Practitioner</span>
+              <span class="cred-badge">17+ Years</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Volume Discounts -->
+      <div style="background:var(--bg-light);border:1.5px solid var(--border);border-radius:var(--radius-lg);padding:28px;margin-bottom:32px">
+        <h2 style="font-size:1.1rem;font-weight:700;color:var(--text-dark);margin-bottom:16px">Volume Discounts for Teams</h2>
+        <table class="vol-table">
+          <thead><tr><th>Team Size</th><th>Discount</th><th>Includes</th></tr></thead>
+          <tbody>
+            <tr><td>1–5 participants</td><td><span class="vol-discount-pill vol-disc-std">Standard pricing</span></td><td>Standard booking and support</td></tr>
+            <tr><td>6–20 participants</td><td><span class="vol-discount-pill vol-disc-green">15% off</span></td><td>Priority scheduling, group invoicing</td></tr>
+            <tr><td>21–50 participants</td><td><span class="vol-discount-pill vol-disc-blue">25% off</span></td><td>Dedicated account manager, customized materials</td></tr>
+            <tr><td>50+ participants</td><td><span class="vol-discount-pill vol-disc-gold">Custom pricing</span></td><td>Fully tailored program, on-site delivery, branded certificates</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+    </div>
+
+    <!-- ENQUIRY SIDEBAR -->
+    <div class="course-sidebar">
+      <div class="booking-widget">
+        <div class="bw-header">
+          <div class="bw-price-main">$1,199</div>
+          <div class="bw-price-sub">per person · 2-day intensive</div>
+          <div class="bw-price-mnt">≈ ₮4,316,400 MNT · Volume discounts available</div>
+        </div>
+
+        <div class="bw-divider"></div>
+
+        <div style="font-size:.95rem;font-weight:700;color:var(--text-dark);margin-bottom:18px">Enquire for Your Team</div>
+
+        <form id="enquiry-form" onsubmit="submitEnquiry(event)">
+          <div class="bw-step">
+            <div class="bw-label">Your Name *</div>
+            <input type="text" class="enquiry-input" id="eq-name" placeholder="Jane Smith" required>
+          </div>
+          <div class="bw-step">
+            <div class="bw-label">Company *</div>
+            <input type="text" class="enquiry-input" id="eq-company" placeholder="Acme Corporation" required>
+          </div>
+          <div class="bw-step">
+            <div class="bw-label">Work Email *</div>
+            <input type="email" class="enquiry-input" id="eq-email" placeholder="jane@company.com" required>
+          </div>
+          <div class="bw-step">
+            <div class="bw-label">Phone Number</div>
+            <input type="tel" class="enquiry-input" id="eq-phone" placeholder="+1 555 000 0000">
+          </div>
+          <div class="bw-step">
+            <div class="bw-label">Team Size *</div>
+            <select class="enquiry-input" id="eq-size" required>
+              <option value="">Select team size…</option>
+              <option>1–5 people (standard pricing)</option>
+              <option>6–20 people (15% discount)</option>
+              <option>21–50 people (25% discount)</option>
+              <option>50+ people (custom pricing)</option>
+            </select>
+          </div>
+          <div class="bw-step">
+            <div class="bw-label">Preferred Delivery</div>
+            <select class="enquiry-input" id="eq-delivery">
+              <option value="">Select preference…</option>
+              <option>Online (Zoom / Google Meet)</option>
+              <option>Offline — at our premises</option>
+              <option>Offline — at your premises</option>
+              <option>Flexible / discuss with us</option>
+            </select>
+          </div>
+          <div class="bw-step">
+            <div class="bw-label">Message (optional)</div>
+            <textarea class="enquiry-input" id="eq-message" placeholder="Any specific requirements, dates, or questions…"></textarea>
+          </div>
+          <button type="submit" class="add-cart-btn" style="margin-top:4px">Send Enquiry →</button>
+        </form>
+
+        <div class="bw-divider"></div>
+        <div style="font-size:.78rem;color:var(--text-muted);text-align:center;line-height:1.6">
+          🤝 Dedicated account manager · 💰 Volume discounts · 📜 Certificate included · ⚡ Response within 24 hours
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer class="footer" style="margin-top:60px">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="index.html" class="nav-logo"><span class="logo-icon">🎓</span><span class="logo-text">The Learning Deck</span></a>
+        <p>Master in-demand professional skills. Online &amp; offline training. Globally recognized certificates.</p>
+        <div class="footer-langs">Available in: 🇬🇧 EN &nbsp;|&nbsp; 🇷🇺 RU &nbsp;|&nbsp; 🇲🇳 MN</div>
+      </div>
+      <div class="footer-links">
+        <h4>Business Courses</h4>
+        <ul>
+          <li><a href="b2b-course-leadership.html">Leadership &amp; Change</a></li>
+          <li><a href="b2b-course-agile.html">Agile Transformation</a></li>
+          <li><a href="b2b-course-data.html">Data Strategy &amp; BI</a></li>
+          <li><a href="b2b-course-digital.html">Digital Transformation</a></li>
+          <li><a href="b2b-course-ai-business.html">AI for Business</a></li>
+        </ul>
+      </div>
+      <div class="footer-links">
+        <h4>Learn</h4>
+        <ul>
+          <li><a href="b2c.html">For Individuals</a></li>
+          <li><a href="b2b.html">For Business</a></li>
+          <li><a href="cart.html">My Cart</a></li>
+          <li><a href="pricing.html">Pricing</a></li>
+        </ul>
+      </div>
+      <div class="footer-links">
+        <h4>Company</h4>
+        <ul>
+          <li><a href="#">About Us</a></li>
+          <li><a href="#">Contact</a></li>
+          <li><a href="#">Privacy Policy</a></li>
+          <li><a href="#">Terms of Service</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">© 2026 The Learning Deck. All rights reserved.</div>
+  </div>
+</footer>
+
+<script src="script.js"></script>
+<script>
+function submitEnquiry(e) {
+  e.preventDefault();
+  var name = document.getElementById('eq-name').value;
+  var company = document.getElementById('eq-company').value;
+  var size = document.getElementById('eq-size').value;
+  alert('Thank you, ' + name + '!\n\nWe\'ve received your enquiry for "Digital Transformation Strategy" on behalf of ' + company + ' (' + size + ').\n\nOur corporate training team will contact you within 24 hours with a customized proposal.\n\nEmail: corporate@thelearningdeck.com\nPhone: +44 20 1234 5678');
+  document.getElementById('enquiry-form').reset();
+}
+</script>
+</body>
+</html>
